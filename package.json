@@ -4,7 +4,7 @@
   "private": true,
   "license": "AGPL-3.0-only",
   "engines": {
-    "node": ">=22.11.0",
+    "node": ">=22.22.2",
     "npm": ">=10.0.0",
     "pnpm": ">=9.15.4"
   },
@@ -47,7 +47,7 @@
     "drizzle-orm": "^0.45.4",
     "hast-util-to-text": "^4.0.5",
     "highlight.js": "^11.12.0",
-    "jsdom": "^29.1.1",
+    "jsdom": "^31.0.1",
     "lowlight": "^3.3.0",
     "lucide-react": "^1.85.0",
     "next": "16.4.6",
@@ -80,7 +80,7 @@
     "@biomejs/biome": "2.6.9",
     "@tailwindcss/postcss": "4.3.5",
     "@types/hast": "^3.0.5",
-    "@types/jsdom": "^28.0.1",
+    "@types/jsdom": "^30.0.0",
     "@types/node": "25.9.12",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
@@ -92,8 +92,8 @@
     "pino-pretty": "13.2.0",
     "tailwindcss": "4.3.5",
     "tsx": "^4.23.15",
-    "typescript": "6.0.3",
-    "vitest": "4.1.12"
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   },
   "pnpm": {
     "overrides": {
