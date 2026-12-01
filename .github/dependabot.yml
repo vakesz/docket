@@ -7,6 +7,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Let fresh releases age a few days before proposing them.
+    cooldown:
+      default-days: 3
     assignees:
       - vakesz
     groups:
@@ -29,6 +32,9 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Let fresh releases age a few days before proposing them.
+    cooldown:
+      default-days: 3
     assignees:
       - vakesz
     groups:
@@ -49,5 +55,8 @@ updates:
     schedule:
       interval: weekly
       day: monday
+    # Let fresh releases age a few days before proposing them.
+    cooldown:
+      default-days: 3
     assignees:
       - vakesz
