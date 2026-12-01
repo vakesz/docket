@@ -194,6 +194,7 @@ export class OpenAiAdapter implements LlmAdapter {
           return;
         }
 
+        // openai v7 throws on a named `event: error` SSE frame (handled by the catch below); this branch only fires for proxies that send it unnamed.
         if (event.type === "error") {
           const message = event.message || "OpenAI stream error";
           logger.error(
