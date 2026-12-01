@@ -51,7 +51,7 @@ export function MemoryPane({ projectSlug }: { projectSlug: string }) {
   return (
     <section className="flex flex-col gap-4">
       <form
-        className="flex flex-col gap-2 rounded-2xl border border-border border-dashed bg-muted/40 p-4"
+        className="border-border bg-muted/40 flex flex-col gap-2 rounded-2xl border border-dashed p-4"
         onSubmit={(e) => {
           e.preventDefault();
           void submitNew();
@@ -87,7 +87,7 @@ export function MemoryPane({ projectSlug }: { projectSlug: string }) {
       {list.isPending ? (
         <p className="text-muted-foreground text-sm italic">Loading memory…</p>
       ) : list.data?.length === 0 ? (
-        <p className="rounded-2xl border border-border border-dashed bg-card p-6 text-center text-muted-foreground text-sm">
+        <p className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed p-6 text-center text-sm">
           No memory entries yet. Stage one above.
         </p>
       ) : (
@@ -95,17 +95,17 @@ export function MemoryPane({ projectSlug }: { projectSlug: string }) {
           {list.data?.map((m) => (
             <li
               key={m.id}
-              className="flex items-start justify-between gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+              className="border-border bg-card flex items-start justify-between gap-3 rounded-2xl border p-4 shadow-sm"
             >
               <div className="flex min-w-0 flex-col gap-1">
                 <div className="flex items-center gap-2">
-                  <span className="font-medium text-foreground text-sm">{m.title}</span>
-                  <span className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                  <span className="text-foreground text-sm font-medium">{m.title}</span>
+                  <span className="text-muted-foreground text-[10px] tracking-wide uppercase">
                     {m.source}
                   </span>
                 </div>
                 {m.body && (
-                  <p className="line-clamp-2 whitespace-pre-wrap text-muted-foreground text-xs">
+                  <p className="text-muted-foreground line-clamp-2 text-xs whitespace-pre-wrap">
                     {m.body}
                   </p>
                 )}

@@ -59,18 +59,15 @@ describe("buildSystemPrefix", () => {
     expect(out).toBe(expected);
   });
 
-  it.each([
-    "epic",
-    "feature",
-    "story",
-    "task",
-    "bug",
-  ] satisfies readonly ItemKind[])("renders %s prefix permutation deterministically", (kind) => {
-    const withSummary = buildSystemPrefix({ itemKind: kind, itemSummary: ITEM_SUMMARY });
-    const withoutSummary = buildSystemPrefix({ itemKind: kind, itemSummary: null });
-    expect(withSummary.startsWith(withoutSummary)).toBe(true);
-    expect(withSummary).toContain(DEFAULT_KIND_PROMPTS[kind]);
-  });
+  it.each(["epic", "feature", "story", "task", "bug"] satisfies readonly ItemKind[])(
+    "renders %s prefix permutation deterministically",
+    (kind) => {
+      const withSummary = buildSystemPrefix({ itemKind: kind, itemSummary: ITEM_SUMMARY });
+      const withoutSummary = buildSystemPrefix({ itemKind: kind, itemSummary: null });
+      expect(withSummary.startsWith(withoutSummary)).toBe(true);
+      expect(withSummary).toContain(DEFAULT_KIND_PROMPTS[kind]);
+    },
+  );
 
   describe("capability gating", () => {
     it("omits PR tool guidance when no capabilities are supplied", () => {

@@ -12,7 +12,7 @@ export function StatePill({ state, className }: { state: ItemState; className?: 
   return (
     <span
       className={cn(
-        "rounded bg-primary/15 px-1.5 py-0.5 font-mono text-[10px] text-primary uppercase tracking-wider",
+        "bg-primary/15 text-primary rounded px-1.5 py-0.5 font-mono text-[10px] tracking-wider uppercase",
         className,
       )}
     >

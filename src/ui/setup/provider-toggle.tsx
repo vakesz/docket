@@ -24,7 +24,7 @@ export function ProviderToggle({
 }) {
   const switchId = useId();
   return (
-    <div className="flex flex-col gap-4 border-border border-t pt-4 first:border-t-0 first:pt-0">
+    <div className="border-border flex flex-col gap-4 border-t pt-4 first:border-t-0 first:pt-0">
       <div
         className={cn(
           "flex items-start gap-3",
@@ -40,12 +40,12 @@ export function ProviderToggle({
         />
         <Label htmlFor={switchId} className="flex flex-1 flex-col items-start gap-1">
           <span className="flex items-baseline gap-2">
-            <span className="font-medium text-foreground">{label}</span>
+            <span className="text-foreground font-medium">{label}</span>
             {alreadyConfigured ? (
-              <span className="text-primary text-xs uppercase tracking-wide">configured</span>
+              <span className="text-primary text-xs tracking-wide uppercase">configured</span>
             ) : null}
           </span>
-          {help ? <span className="font-normal text-muted-foreground text-xs">{help}</span> : null}
+          {help ? <span className="text-muted-foreground text-xs font-normal">{help}</span> : null}
         </Label>
       </div>
       {checked && !disabled ? <div className="flex flex-col gap-3">{children}</div> : null}

@@ -67,7 +67,7 @@ function summarizeSelection(selected: ReadonlySet<string>, meIdentifier: string 
 function FilterRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-start gap-2">
-      <span className="mt-1 w-14 shrink-0 font-mono text-[10px] text-muted-foreground/70 uppercase tracking-wider">
+      <span className="text-muted-foreground/70 mt-1 w-14 shrink-0 font-mono text-[10px] tracking-wider uppercase">
         {label}
       </span>
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1">{children}</div>
@@ -80,7 +80,7 @@ function ClearButton({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] text-muted-foreground/70 transition-colors hover:bg-muted hover:text-foreground"
+      className="text-muted-foreground/70 hover:bg-muted hover:text-foreground ml-auto inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[10px] transition-colors"
       title="Clear selection"
     >
       <X aria-hidden="true" className="size-3" />
@@ -153,7 +153,7 @@ export function FilterBar({
   const onClearAssignees = () => handlers.setActiveAssignees(new Set());
 
   return (
-    <div className="flex flex-col gap-2 border-border border-b p-3">
+    <div className="border-border flex flex-col gap-2 border-b p-3">
       <div className="flex items-center gap-2">
         <Input
           type="search"
@@ -205,7 +205,7 @@ export function FilterBar({
                 aria-pressed={selected}
                 data-state={selected ? "on" : "off"}
                 className={cn(
-                  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] lowercase tracking-wide transition-colors",
+                  "inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wide lowercase transition-colors",
                   selected
                     ? "bg-primary text-primary-foreground"
                     : "bg-muted text-muted-foreground hover:bg-card",
@@ -221,7 +221,7 @@ export function FilterBar({
             <button
               type="button"
               onClick={() => handlers.setTagsExpanded((v) => !v)}
-              className="rounded-full px-2 py-0.5 font-mono text-[10px] text-muted-foreground/70 lowercase tracking-wide hover:bg-muted"
+              className="text-muted-foreground/70 hover:bg-muted rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wide lowercase"
             >
               {tagsExpanded ? "show less" : `+${tagCounts.length - tagCollapseLimit} more`}
             </button>
@@ -313,7 +313,7 @@ function AssigneeChips({
             aria-pressed={selected}
             data-state={selected ? "on" : "off"}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2 font-mono text-[10px] lowercase tracking-wide transition-colors",
+              "inline-flex items-center gap-1.5 rounded-full py-0.5 pr-2 font-mono text-[10px] tracking-wide lowercase transition-colors",
               showAvatars ? "pl-0.5" : "pl-2",
               selected
                 ? "bg-primary text-primary-foreground"
@@ -347,7 +347,7 @@ function AssigneeChips({
         <button
           type="button"
           onClick={onToggleExpanded}
-          className="rounded-full px-2 py-0.5 font-mono text-[10px] text-muted-foreground/70 lowercase tracking-wide hover:bg-muted"
+          className="text-muted-foreground/70 hover:bg-muted rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wide lowercase"
         >
           {assigneesExpanded ? "show less" : `+${overflow} more`}
         </button>
@@ -372,7 +372,7 @@ function ChipPill({
       aria-pressed={selected}
       data-state={selected ? "on" : "off"}
       className={cn(
-        "rounded-full px-2 py-0.5 font-mono text-[10px] lowercase tracking-wide transition-colors",
+        "rounded-full px-2 py-0.5 font-mono text-[10px] tracking-wide lowercase transition-colors",
         selected
           ? "bg-primary text-primary-foreground"
           : "bg-muted text-muted-foreground hover:bg-card",
@@ -407,7 +407,7 @@ function AssigneeAvatar({
   return (
     <span
       aria-hidden="true"
-      className="relative flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/40 font-medium font-sans text-[8px] text-muted-foreground/70"
+      className="bg-background/40 text-muted-foreground/70 relative flex size-4 shrink-0 items-center justify-center overflow-hidden rounded-full font-sans text-[8px] font-medium"
     >
       <span>{initial}</span>
       {url ? (
@@ -455,9 +455,9 @@ function AssigneeDropdown({
 
   return (
     <Popover>
-      <PopoverTrigger className="inline-flex min-w-[10rem] items-center justify-between gap-2 rounded-md border border-border bg-card px-2 py-1 text-foreground text-xs hover:bg-muted">
+      <PopoverTrigger className="border-border bg-card text-foreground hover:bg-muted inline-flex min-w-[10rem] items-center justify-between gap-2 rounded-md border px-2 py-1 text-xs">
         <span className="truncate">{summary}</span>
-        <ChevronDown aria-hidden="true" className="size-3 shrink-0 text-muted-foreground/70" />
+        <ChevronDown aria-hidden="true" className="text-muted-foreground/70 size-3 shrink-0" />
       </PopoverTrigger>
       <PopoverContent
         align="start"
@@ -476,7 +476,7 @@ function AssigneeDropdown({
           <span>Anyone</span>
           {activeAssignees.size === 0 ? <Check aria-hidden="true" className="size-3" /> : null}
         </button>
-        <div className="my-1 border-border border-t" />
+        <div className="border-border my-1 border-t" />
         {sentinels.map((s) => {
           const selected = activeAssignees.has(s.value);
           return (
@@ -496,7 +496,7 @@ function AssigneeDropdown({
         })}
         {assigneeCounts.length > 0 ? (
           <>
-            <div className="my-1 border-border border-t" />
+            <div className="border-border my-1 border-t" />
             {assigneeCounts.map(([name, n]) => {
               const selected = activeAssignees.has(name);
               const isMe = meIdentifier !== null && name === meIdentifier;
@@ -522,13 +522,13 @@ function AssigneeDropdown({
                     ) : null}
                     <span className="truncate">{name}</span>
                     {isMe ? (
-                      <span className="font-mono text-[9px] text-muted-foreground/70 uppercase">
+                      <span className="text-muted-foreground/70 font-mono text-[9px] uppercase">
                         you
                       </span>
                     ) : null}
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="font-mono text-[9px] text-muted-foreground/70 tabular-nums">
+                    <span className="text-muted-foreground/70 font-mono text-[9px] tabular-nums">
                       {n}
                     </span>
                     {selected ? <Check aria-hidden="true" className="size-3" /> : null}

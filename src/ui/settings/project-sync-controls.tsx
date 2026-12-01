@@ -50,42 +50,42 @@ export function ProjectSyncControls({ projectSlug }: { projectSlug: string }) {
   const pending = sync.isPending || running;
 
   return (
-    <div className="flex flex-col gap-2 border-border border-t pt-3">
+    <div className="border-border flex flex-col gap-2 border-t pt-3">
       <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs">
         <span className="text-muted-foreground">
-          Watermark <span className="font-mono text-foreground">{formatTimestamp(watermark)}</span>
+          Watermark <span className="text-foreground font-mono">{formatTimestamp(watermark)}</span>
         </span>
         <span className="text-muted-foreground">
           Last full sync{" "}
-          <span className="font-mono text-foreground">{formatTimestamp(lastFullSyncAt)}</span>
+          <span className="text-foreground font-mono">{formatTimestamp(lastFullSyncAt)}</span>
         </span>
       </div>
 
       {running && progress ? (
-        <div className="rounded-lg border border-border bg-muted/40 p-2 text-xs">
+        <div className="border-border bg-muted/40 rounded-lg border p-2 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-medium text-foreground">
+            <span className="text-foreground font-medium">
               {progress.mode === "full" ? "Full" : "Incremental"} sync running
             </span>
             <span className="text-muted-foreground">{progress.phaseLabel}</span>
           </div>
-          <div className="mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5 text-muted-foreground sm:grid-cols-4">
+          <div className="text-muted-foreground mt-1 grid grid-cols-2 gap-x-4 gap-y-0.5 sm:grid-cols-4">
             <span>Chunks</span>
-            <span className="text-right text-foreground sm:text-left">
+            <span className="text-foreground text-right sm:text-left">
               {progress.chunksCompleted}
             </span>
             <span>Items seen</span>
-            <span className="text-right text-foreground sm:text-left">{progress.itemsSeen}</span>
+            <span className="text-foreground text-right sm:text-left">{progress.itemsSeen}</span>
             <span>Upserted</span>
-            <span className="text-right text-foreground sm:text-left">{progress.upserted}</span>
+            <span className="text-foreground text-right sm:text-left">{progress.upserted}</span>
             {progress.mode === "full" ? (
               <>
                 <span>Archived</span>
-                <span className="text-right text-foreground sm:text-left">{progress.archived}</span>
+                <span className="text-foreground text-right sm:text-left">{progress.archived}</span>
               </>
             ) : null}
           </div>
-          <p className="mt-1 text-muted-foreground">Updated {formatRelative(progress.updatedAt)}</p>
+          <p className="text-muted-foreground mt-1">Updated {formatRelative(progress.updatedAt)}</p>
         </div>
       ) : null}
 

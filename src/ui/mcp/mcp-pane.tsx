@@ -76,7 +76,7 @@ export function McpPane({ projectSlug }: { projectSlug: string }) {
       <McpTemplatePicker projectSlug={projectSlug} existingNames={existingNames} />
 
       <form
-        className="flex flex-col gap-2 rounded-2xl border border-border border-dashed bg-muted/40 p-4"
+        className="border-border bg-muted/40 flex flex-col gap-2 rounded-2xl border border-dashed p-4"
         onSubmit={(e) => {
           e.preventDefault();
           void submitNew();
@@ -140,7 +140,7 @@ export function McpPane({ projectSlug }: { projectSlug: string }) {
       {list.isPending ? (
         <p className="text-muted-foreground text-sm italic">Loading MCP servers…</p>
       ) : list.data?.length === 0 ? (
-        <p className="rounded-2xl border border-border border-dashed bg-card p-6 text-center text-muted-foreground text-sm">
+        <p className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed p-6 text-center text-sm">
           No MCP servers configured. Pick a template above or add a custom server.
         </p>
       ) : (
@@ -154,34 +154,34 @@ export function McpPane({ projectSlug }: { projectSlug: string }) {
             return (
               <li
                 key={s.id}
-                className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+                className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-sm"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-medium text-foreground text-sm">{s.name}</span>
-                      <span className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                      <span className="text-foreground text-sm font-medium">{s.name}</span>
+                      <span className="text-muted-foreground text-[10px] tracking-wide uppercase">
                         {s.transport}
                       </span>
                       {!s.enabled && (
-                        <Badge variant="secondary" className="uppercase tracking-wide">
+                        <Badge variant="secondary" className="tracking-wide uppercase">
                           disabled
                         </Badge>
                       )}
                       {s.hasOauth && (
-                        <Badge variant="secondary" className="uppercase tracking-wide">
+                        <Badge variant="secondary" className="tracking-wide uppercase">
                           oauth
                         </Badge>
                       )}
                       {needsConfig && (
-                        <Badge variant="warning" className="uppercase tracking-wide">
+                        <Badge variant="warning" className="tracking-wide uppercase">
                           needs config
                         </Badge>
                       )}
                     </div>
-                    <p className="truncate font-mono text-muted-foreground text-xs">{s.url}</p>
+                    <p className="text-muted-foreground truncate font-mono text-xs">{s.url}</p>
                     {headerCount > 0 && (
-                      <p className="text-[10px] text-muted-foreground uppercase tracking-wide">
+                      <p className="text-muted-foreground text-[10px] tracking-wide uppercase">
                         {headerCount} header{headerCount === 1 ? "" : "s"}
                       </p>
                     )}

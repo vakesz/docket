@@ -71,7 +71,7 @@ export function DescriptionEditor({
 
   const header = (
     <div className="flex h-6 items-center justify-between gap-2">
-      <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+      <h2 className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
         Description
       </h2>
       {!editing ? (
@@ -151,7 +151,7 @@ export function DescriptionEditor({
         >
           Cancel
         </Button>
-        <Label htmlFor={keepCheckboxId} className="font-normal text-muted-foreground text-xs">
+        <Label htmlFor={keepCheckboxId} className="text-muted-foreground text-xs font-normal">
           <Checkbox
             id={keepCheckboxId}
             checked={keepPrevious}

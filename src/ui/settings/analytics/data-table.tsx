@@ -5,14 +5,14 @@ import type { Bucket } from "@/ui/settings/analytics/types";
 
 export function DataTable({ buckets }: { buckets: Bucket[] }) {
   return (
-    <details className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-      <summary className="cursor-pointer select-none text-foreground text-sm">
+    <details className="border-border bg-card rounded-2xl border p-4 shadow-sm">
+      <summary className="text-foreground cursor-pointer text-sm select-none">
         By day (table)
       </summary>
       <ScrollArea className="mt-3 max-h-72">
         <table className="w-full text-xs">
           <thead>
-            <tr className="text-left font-mono text-[10px] text-muted-foreground uppercase tracking-wide">
+            <tr className="text-muted-foreground text-left font-mono text-[10px] tracking-wide uppercase">
               <th className="pb-2">Date</th>
               <th className="pb-2 text-right">Conv</th>
               <th className="pb-2 text-right">Tokens in</th>
@@ -29,21 +29,21 @@ export function DataTable({ buckets }: { buckets: Bucket[] }) {
               const totalCost = b.costCents + b.guardrailCostCents;
               return (
                 <tr key={b.date} className="border-border border-t">
-                  <td className="py-1 font-mono text-foreground">{b.date}</td>
-                  <td className="py-1 text-right text-muted-foreground">{b.conversations}</td>
-                  <td className="py-1 text-right text-muted-foreground">
+                  <td className="text-foreground py-1 font-mono">{b.date}</td>
+                  <td className="text-muted-foreground py-1 text-right">{b.conversations}</td>
+                  <td className="text-muted-foreground py-1 text-right">
                     {totalIn.toLocaleString()}
                   </td>
-                  <td className="py-1 text-right text-muted-foreground">
+                  <td className="text-muted-foreground py-1 text-right">
                     {totalOut.toLocaleString()}
                   </td>
-                  <td className="py-1 text-right text-foreground">
+                  <td className="text-foreground py-1 text-right">
                     ${(b.costCents / 100).toFixed(3)}
                   </td>
-                  <td className="py-1 text-right text-chart-1">
+                  <td className="text-chart-1 py-1 text-right">
                     ${(b.guardrailCostCents / 100).toFixed(3)}
                   </td>
-                  <td className="py-1 text-right font-medium text-foreground">
+                  <td className="text-foreground py-1 text-right font-medium">
                     ${(totalCost / 100).toFixed(3)}
                   </td>
                 </tr>

@@ -53,7 +53,7 @@ export function LlmSwitcher({
   const value = currentOverrideId ?? DEFAULT_VALUE;
 
   return (
-    <span className="flex items-center gap-1 text-[10px] text-muted-foreground/70 uppercase tracking-wide">
+    <span className="text-muted-foreground/70 flex items-center gap-1 text-[10px] tracking-wide uppercase">
       <span>LLM</span>
       <Select
         value={value}
@@ -64,7 +64,7 @@ export function LlmSwitcher({
           setOverride.mutate({ projectSlug, conversationId, llmProviderId: resolved });
         }}
       >
-        <SelectTrigger size="sm" className="h-6 py-0.5 text-[11px] normal-case tracking-normal">
+        <SelectTrigger size="sm" className="h-6 py-0.5 text-[11px] tracking-normal normal-case">
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

@@ -58,7 +58,7 @@ export function ToolCallRow({
         <span className={META_LABEL}>{label}</span>
         {status && <span className="font-mono text-[11px]">{status}</span>}
         {!open && preview && (
-          <span className="truncate font-mono text-[11px] text-muted-foreground/70">{preview}</span>
+          <span className="text-muted-foreground/70 truncate font-mono text-[11px]">{preview}</span>
         )}
       </button>
       {open && (
@@ -66,7 +66,7 @@ export function ToolCallRow({
           {prettyArgs !== null && (
             <div className="px-3 pb-2">
               <div className={cn("mb-1", META_LABEL)}>arguments</div>
-              <pre className="whitespace-pre-wrap font-mono text-xs">{prettyArgs}</pre>
+              <pre className="font-mono text-xs whitespace-pre-wrap">{prettyArgs}</pre>
             </div>
           )}
           {result && (
@@ -74,7 +74,7 @@ export function ToolCallRow({
               className={cn("px-3 pb-2", prettyArgs !== null && "border-border/40 border-t pt-2")}
             >
               <div className={cn("mb-1", META_LABEL)}>result</div>
-              <pre className="whitespace-pre-wrap font-mono text-xs">{result}</pre>
+              <pre className="font-mono text-xs whitespace-pre-wrap">{result}</pre>
             </div>
           )}
         </div>
@@ -104,7 +104,7 @@ export function ToolCallProgress({
     return null;
   }
   return (
-    <div className="mb-3 flex flex-col gap-1 rounded border border-border border-dashed px-3 py-1.5 font-mono text-muted-foreground text-xs">
+    <div className="border-border text-muted-foreground mb-3 flex flex-col gap-1 rounded border border-dashed px-3 py-1.5 font-mono text-xs">
       {toolCalls.map((tc) => {
         const arrow = tc.ok === null ? "→" : tc.ok ? "✓" : "✗";
         const argSummary = condenseArgs(tc.arguments, 80);

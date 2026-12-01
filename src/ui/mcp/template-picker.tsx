@@ -54,14 +54,14 @@ export function McpTemplatePicker({
   const renderChip = (t: McpTemplate) => (
     <li
       key={t.id}
-      className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-3 shadow-sm"
+      className="border-border bg-card flex flex-col gap-2 rounded-2xl border p-3 shadow-sm"
     >
       <div className="flex items-center justify-between gap-2">
         <span className="flex min-w-0 items-center gap-2">
           <TemplateIcon template={t} />
-          <span className="truncate font-medium text-foreground text-sm">{t.label}</span>
+          <span className="text-foreground truncate text-sm font-medium">{t.label}</span>
         </span>
-        <Badge variant="secondary" className="uppercase tracking-wide">
+        <Badge variant="secondary" className="tracking-wide uppercase">
           {authBadge(t)}
         </Badge>
       </div>
@@ -71,7 +71,7 @@ export function McpTemplatePicker({
           href={t.docsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[11px] text-muted-foreground underline"
+          className="text-muted-foreground text-[11px] underline"
         >
           Docs
         </a>
@@ -91,7 +91,7 @@ export function McpTemplatePicker({
   return (
     <section className="flex flex-col gap-2">
       <div className="flex items-center justify-between">
-        <h3 className="font-medium text-foreground text-sm">Add from template</h3>
+        <h3 className="text-foreground text-sm font-medium">Add from template</h3>
         <span className="text-muted-foreground text-xs">
           Off by default — fill in credentials to enable.
         </span>
@@ -106,7 +106,7 @@ export function McpTemplatePicker({
       )}
       <button
         type="button"
-        className="self-start text-muted-foreground text-xs underline"
+        className="text-muted-foreground self-start text-xs underline"
         onClick={() => setShowMore((prev) => !prev)}
       >
         {showMore ? "Show fewer" : `Show ${more.length} more`}

@@ -96,17 +96,17 @@ export function DetailPane({
     ? spec.availableIntents(item.state)
     : canonicalIntentsFor(item.state);
   return (
-    <ScrollArea className="h-full bg-background">
+    <ScrollArea className="bg-background h-full">
       <RecentRecorder projectSlug={projectSlug} itemNumber={item.itemNumber} />
-      <header className="flex flex-col gap-3 border-border border-b p-4">
+      <header className="border-border flex flex-col gap-3 border-b p-4">
         {/* Row 1: chips left, utility cluster + primary CTAs right */}
         <div className="flex flex-wrap items-center gap-2 text-xs">
-          <span className="text-muted-foreground text-xs uppercase tracking-wide">
+          <span className="text-muted-foreground text-xs tracking-wide uppercase">
             {formatKind(item.kind)}
           </span>
           <StatePill state={item.state} />
           <CopyIdButton value={item.providerItemId} />
-          <span className="ml-auto inline-flex items-center gap-1 text-muted-foreground/70">
+          <span className="text-muted-foreground/70 ml-auto inline-flex items-center gap-1">
             <span className="font-mono text-[10px]">Updated</span>
             <FreshnessStamp updatedAt={item.updatedAt} thresholdDays={staleThresholdDays} />
           </span>
@@ -129,7 +129,7 @@ export function DetailPane({
 
         {/* Rows 2 + 3: title and meta — meta sits tight under the title (mt-1) */}
         <div className="flex flex-col gap-1">
-          <h1 className="font-semibold text-foreground text-lg leading-snug">
+          <h1 className="text-foreground text-lg leading-snug font-semibold">
             {item.title}
             {item.url ? (
               <a
@@ -138,7 +138,7 @@ export function DetailPane({
                 rel="noreferrer noopener"
                 aria-label="Open in provider"
                 title="Open in provider"
-                className="ml-1.5 inline-flex size-4 translate-y-[-1px] items-center justify-center align-middle text-muted-foreground hover:text-primary"
+                className="text-muted-foreground hover:text-primary ml-1.5 inline-flex size-4 translate-y-[-1px] items-center justify-center align-middle"
               >
                 <ExternalLink aria-hidden="true" className="size-3.5" />
               </a>
@@ -146,7 +146,7 @@ export function DetailPane({
           </h1>
 
           {/* inline meta line — icons replace dl labels, missing fields omitted */}
-          <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground text-xs">
+          <ul className="text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
             {item.author ? (
               <li className="inline-flex items-center gap-1">
                 <User aria-hidden="true" className="size-3" />
@@ -218,13 +218,13 @@ export function DetailPane({
 
         {/* Actions and reactions groups — each labelled with a small heading
             so the header reads title-block / actions-block / reactions-block. */}
-        <div className="flex flex-col gap-3 border-border border-t pt-3">
+        <div className="border-border flex flex-col gap-3 border-t pt-3">
           <div className="flex flex-col gap-1.5">
             <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <h3 className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+              <h3 className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
                 Actions
               </h3>
-              <span className="text-[11px] text-muted-foreground/70 italic">
+              <span className="text-muted-foreground/70 text-[11px] italic">
                 will require approval
               </span>
             </div>
@@ -236,7 +236,7 @@ export function DetailPane({
           </div>
           {capabilities.supportedReactions.length > 0 && showHeaderReactions ? (
             <div className="flex flex-col gap-1.5">
-              <h3 className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+              <h3 className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
                 Reactions
               </h3>
               <ReactionRow
@@ -260,8 +260,8 @@ export function DetailPane({
         />
       </section>
 
-      <section className="flex flex-col gap-3 border-border border-t p-4">
-        <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+      <section className="border-border flex flex-col gap-3 border-t p-4">
+        <h2 className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
           Comments ({item.comments.length})
         </h2>
         {item.comments.length === 0 ? (
@@ -271,8 +271,8 @@ export function DetailPane({
             {item.comments.map((c) => {
               const commentAuthorProfileUrl = profileFor(c.author);
               return (
-                <li key={c.id} className="rounded border border-border p-3">
-                  <div className="mb-3 flex items-center justify-between gap-2 text-muted-foreground text-xs">
+                <li key={c.id} className="border-border rounded border p-3">
+                  <div className="text-muted-foreground mb-3 flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-2">
                       {c.author ? (
                         <CommentAvatar
@@ -287,15 +287,15 @@ export function DetailPane({
                             href={commentAuthorProfileUrl}
                             target="_blank"
                             rel="noreferrer noopener"
-                            className="font-medium text-foreground hover:text-primary hover:underline"
+                            className="text-foreground hover:text-primary font-medium hover:underline"
                           >
                             {c.author}
                           </a>
                         ) : (
-                          <span className="font-medium text-foreground">{c.author}</span>
+                          <span className="text-foreground font-medium">{c.author}</span>
                         )
                       ) : (
-                        <span className="font-medium text-foreground">(unknown)</span>
+                        <span className="text-foreground font-medium">(unknown)</span>
                       )}
                     </span>
                     <time
@@ -309,7 +309,7 @@ export function DetailPane({
                   <Markdown source={c.body} />
                   {capabilities.supportedReactions.length > 0 && showCommentReactions ? (
                     <div className="mt-2 flex flex-col gap-1.5">
-                      <h3 className="font-mono text-[10px] text-muted-foreground uppercase tracking-wider">
+                      <h3 className="text-muted-foreground font-mono text-[10px] tracking-wider uppercase">
                         Reactions
                       </h3>
                       <ReactionRow

@@ -137,8 +137,8 @@ function MobileDrawer({
   return (
     <Sheet open={open} onOpenChange={(next) => (next ? null : onClose())}>
       <SheetContent side={side} className="flex w-[88vw] max-w-[420px] flex-col p-0 lg:hidden">
-        <SheetHeader className="border-border border-b bg-card px-3 py-2">
-          <SheetTitle className="font-mono text-[11px] text-muted-foreground uppercase tracking-[0.18em]">
+        <SheetHeader className="border-border bg-card border-b px-3 py-2">
+          <SheetTitle className="text-muted-foreground font-mono text-[11px] tracking-[0.18em] uppercase">
             {label}
           </SheetTitle>
         </SheetHeader>

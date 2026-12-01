@@ -59,7 +59,7 @@ export function WebFetchPanel({ projectSlug }: { projectSlug: string }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={enabledId}
             checked={enabled}
@@ -74,13 +74,13 @@ export function WebFetchPanel({ projectSlug }: { projectSlug: string }) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <Label htmlFor={hostsId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <Label htmlFor={hostsId} className="text-foreground text-sm font-medium">
           Host allowlist
         </Label>
         <p className="text-muted-foreground text-xs">
           Optional strict allowlist, one hostname per line (e.g.{" "}
-          <code className="rounded bg-muted px-1 py-0.5 font-mono">docs.python.org</code>). Leave
+          <code className="bg-muted rounded px-1 py-0.5 font-mono">docs.python.org</code>). Leave
           empty to let the agent reach any public host.
         </p>
         <Textarea
@@ -93,8 +93,8 @@ export function WebFetchPanel({ projectSlug }: { projectSlug: string }) {
         />
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <Label htmlFor={maxBytesId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <Label htmlFor={maxBytesId} className="text-foreground text-sm font-medium">
           Response size cap (bytes)
         </Label>
         <p className="text-muted-foreground text-xs">

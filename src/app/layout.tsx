@@ -51,7 +51,7 @@ export default function RootLayout({
       className={`h-full antialiased ${fontSans.variable} ${fontMono.variable}`}
       suppressHydrationWarning
     >
-      <body className="flex h-full flex-col overflow-hidden bg-background font-sans text-foreground">
+      <body className="bg-background text-foreground flex h-full flex-col overflow-hidden font-sans">
         <ThemeProvider>
           <AppProviders>{children}</AppProviders>
           <Toaster />

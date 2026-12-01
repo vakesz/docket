@@ -19,9 +19,9 @@ export default function RootError({
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-6">
-      <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-foreground shadow-sm">
-        <h1 className="font-semibold text-lg">Something went wrong</h1>
+    <div className="bg-background flex min-h-screen items-center justify-center p-6">
+      <div className="border-border bg-card text-foreground flex w-full max-w-md flex-col gap-4 rounded-2xl border p-6 shadow-sm">
+        <h1 className="text-lg font-semibold">Something went wrong</h1>
         <p className="text-muted-foreground text-sm">
           The page hit an unexpected error. Try again, or reload if the problem persists.
         </p>

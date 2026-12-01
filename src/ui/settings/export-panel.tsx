@@ -80,7 +80,7 @@ export function ExportPanel({ projectSlug }: Props) {
     <div className="flex flex-col gap-4">
       <p className="text-muted-foreground text-sm">
         Downloads a single JSON file containing this project's memory, sources, and{" "}
-        <span className="font-medium text-foreground">your own</span> conversation history (other
+        <span className="text-foreground font-medium">your own</span> conversation history (other
         members' chats are excluded). Nothing leaves your browser; the file is generated on request
         and not retained server-side.
       </p>

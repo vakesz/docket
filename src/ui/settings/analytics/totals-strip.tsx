@@ -37,13 +37,13 @@ export function TotalsStrip({
       </div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-border bg-card p-4 shadow-sm">
-            <div className="text-[10px] text-muted-foreground uppercase tracking-wide">
+          <div key={s.label} className="border-border bg-card rounded-2xl border p-4 shadow-sm">
+            <div className="text-muted-foreground text-[10px] tracking-wide uppercase">
               {s.label}
             </div>
-            <div className="mt-1 font-mono text-foreground text-lg">{s.value}</div>
+            <div className="text-foreground mt-1 font-mono text-lg">{s.value}</div>
             {s.sub ? (
-              <div className="mt-0.5 text-[10px] text-muted-foreground/70">{s.sub}</div>
+              <div className="text-muted-foreground/70 mt-0.5 text-[10px]">{s.sub}</div>
             ) : null}
           </div>
         ))}

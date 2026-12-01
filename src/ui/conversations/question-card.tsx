@@ -57,14 +57,14 @@ export function QuestionCard({
   };
 
   return (
-    <section className="rounded border border-primary bg-card p-3 text-foreground text-sm">
+    <section className="border-primary bg-card text-foreground rounded border p-3 text-sm">
       <header className="mb-2 flex items-center gap-2">
-        <span className="rounded bg-primary px-1.5 py-0.5 font-mono text-[10px] text-primary-foreground uppercase tracking-wider">
+        <span className="bg-primary text-primary-foreground rounded px-1.5 py-0.5 font-mono text-[10px] tracking-wider uppercase">
           ask
         </span>
-        <span className="font-mono text-[11px] text-muted-foreground">Awaiting your answer</span>
+        <span className="text-muted-foreground font-mono text-[11px]">Awaiting your answer</span>
         {question.multiSelect && (
-          <span className="ml-auto text-muted-foreground text-xs uppercase tracking-wide">
+          <span className="text-muted-foreground ml-auto text-xs tracking-wide uppercase">
             multi-select
           </span>
         )}

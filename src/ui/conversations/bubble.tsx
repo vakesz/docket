@@ -18,10 +18,10 @@ export function Bubble({
   if (seedKind) {
     return (
       <div className={cn("mb-3 rounded px-3 py-2 text-sm", tone)}>
-        <div className="mb-1 text-muted-foreground text-xs uppercase tracking-wide">
+        <div className="text-muted-foreground mb-1 text-xs tracking-wide uppercase">
           {messageRole}
         </div>
-        <div className="inline-flex items-center gap-1.5 text-foreground">
+        <div className="text-foreground inline-flex items-center gap-1.5">
           <Sparkles aria-hidden="true" className="size-3.5" />
           <span>{SEED_LABELS[seedKind]}</span>
         </div>
@@ -30,7 +30,7 @@ export function Bubble({
   }
   return (
     <div className={cn("mb-3 rounded px-3 py-2 text-sm", tone)}>
-      <div className="mb-1 text-muted-foreground text-xs uppercase tracking-wide">
+      <div className="text-muted-foreground mb-1 text-xs tracking-wide uppercase">
         {messageRole}
       </div>
       {text ? <MarkdownLazy source={text} className="text-foreground" /> : null}

@@ -17,7 +17,7 @@ export function BacklogDrawerTrigger() {
       type="button"
       onClick={toggle}
       aria-label="Open menu"
-      className="mr-1 -ml-1 rounded-md p-2 text-foreground hover:bg-muted lg:hidden"
+      className="text-foreground hover:bg-muted mr-1 -ml-1 rounded-md p-2 lg:hidden"
     >
       <Menu className="h-5 w-5" />
     </button>

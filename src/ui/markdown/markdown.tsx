@@ -79,7 +79,7 @@ export function Markdown({ source, className }: { source: string; className?: st
     return <p className="text-muted-foreground/70 text-sm italic">(no content)</p>;
   }
   return (
-    <div className={cn("docket-md wrap-break-word min-w-0 text-foreground text-sm", className)}>
+    <div className={cn("docket-md text-foreground min-w-0 text-sm wrap-break-word", className)}>
       <ReactMarkdown
         remarkPlugins={REMARK_PLUGINS}
         rehypePlugins={REHYPE_PLUGINS}

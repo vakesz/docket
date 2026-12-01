@@ -249,7 +249,7 @@ export function StepLlm({
           />
         </div>
       </div>
-      <p className="-mt-2 text-muted-foreground/70 text-xs">
+      <p className="text-muted-foreground/70 -mt-2 text-xs">
         USD per million tokens — paste the vendor's published rate as-is. Leave blank if unknown;
         budget tracking will undercount until you fill them in from{" "}
         <code className="font-mono">/settings</code>.

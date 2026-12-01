@@ -172,7 +172,7 @@ export function TagsEditor({
         <span
           key={`reserved:${tag}`}
           title={`${tag} (managed by transitions)`}
-          className="rounded bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground/70 italic"
+          className="bg-muted/60 text-muted-foreground/70 rounded px-1.5 py-0.5 font-mono text-[10px] italic"
         >
           {displayTag(tag)}
         </span>
@@ -186,7 +186,7 @@ export function TagsEditor({
             className={cn(
               "inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-mono text-[10px]",
               isAdded
-                ? "bg-primary/10 text-primary ring-1 ring-primary/30"
+                ? "bg-primary/10 text-primary ring-primary/30 ring-1"
                 : "bg-muted text-muted-foreground",
             )}
           >
@@ -196,7 +196,7 @@ export function TagsEditor({
               onClick={() => removeTag(tag)}
               disabled={busy}
               aria-label={`Remove ${tag}`}
-              className="ml-0.5 inline-flex size-3 items-center justify-center rounded-sm hover:bg-foreground/10 disabled:opacity-50"
+              className="hover:bg-foreground/10 ml-0.5 inline-flex size-3 items-center justify-center rounded-sm disabled:opacity-50"
             >
               <X className="size-2.5" />
             </button>
@@ -207,7 +207,7 @@ export function TagsEditor({
         <span
           key={`removed:${tag}`}
           title={`${tag} (will be removed)`}
-          className="inline-flex items-center gap-0.5 rounded bg-destructive/10 px-1.5 py-0.5 font-mono text-[10px] text-destructive line-through"
+          className="bg-destructive/10 text-destructive inline-flex items-center gap-0.5 rounded px-1.5 py-0.5 font-mono text-[10px] line-through"
         >
           <span>{displayTag(tag)}</span>
           <button
@@ -215,7 +215,7 @@ export function TagsEditor({
             onClick={() => addTag(tag)}
             disabled={busy}
             aria-label={`Restore ${tag}`}
-            className="ml-0.5 inline-flex size-3 items-center justify-center rounded-sm no-underline hover:bg-foreground/10 disabled:opacity-50"
+            className="hover:bg-foreground/10 ml-0.5 inline-flex size-3 items-center justify-center rounded-sm no-underline disabled:opacity-50"
           >
             <Plus className="size-2.5" />
           </button>
@@ -228,7 +228,7 @@ export function TagsEditor({
             type="button"
             disabled={busy}
             aria-label="Add tag"
-            className="inline-flex items-center gap-0.5 rounded border border-border border-dashed px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground hover:bg-muted disabled:opacity-50"
+            className="border-border text-muted-foreground hover:bg-muted inline-flex items-center gap-0.5 rounded border border-dashed px-1.5 py-0.5 font-mono text-[10px] disabled:opacity-50"
           >
             <Plus className="size-2.5" />
             <span>tag</span>
@@ -264,9 +264,9 @@ export function TagsEditor({
           />
           <div className="max-h-48 overflow-auto">
             {projectTagsQuery.isPending ? (
-              <p className="px-1 py-1 text-muted-foreground text-xs">Loading…</p>
+              <p className="text-muted-foreground px-1 py-1 text-xs">Loading…</p>
             ) : projectSuggestions.length === 0 && !canCreate ? (
-              <p className="px-1 py-1 text-muted-foreground text-xs">
+              <p className="text-muted-foreground px-1 py-1 text-xs">
                 {trimmed.length === 0
                   ? "No tags in this project yet."
                   : isReservedQuery
@@ -280,7 +280,7 @@ export function TagsEditor({
                     <button
                       type="button"
                       onClick={() => addTag(tag)}
-                      className="w-full truncate rounded px-1.5 py-1 text-left font-mono text-xs hover:bg-muted"
+                      className="hover:bg-muted w-full truncate rounded px-1.5 py-1 text-left font-mono text-xs"
                     >
                       {displayTag(tag)}
                     </button>
@@ -291,7 +291,7 @@ export function TagsEditor({
                     <button
                       type="button"
                       onClick={() => addTag(trimmed)}
-                      className="w-full truncate rounded px-1.5 py-1 text-left text-xs hover:bg-muted"
+                      className="hover:bg-muted w-full truncate rounded px-1.5 py-1 text-left text-xs"
                     >
                       <span className="text-muted-foreground">Create </span>
                       <span className="font-mono">"{trimmed}"</span>
@@ -315,7 +315,7 @@ export function TagsEditor({
         </span>
       ) : null}
 
-      {error ? <span className="ml-1 text-[10px] text-destructive">{error}</span> : null}
+      {error ? <span className="text-destructive ml-1 text-[10px]">{error}</span> : null}
     </span>
   );
 }

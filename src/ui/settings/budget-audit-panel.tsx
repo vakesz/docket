@@ -72,7 +72,7 @@ export function BudgetAuditPanel() {
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-2">
-        <h3 className="font-medium text-foreground text-sm">
+        <h3 className="text-foreground text-sm font-medium">
           {cap?.label ?? "LLM monthly cost cap (cents)"}
         </h3>
         <p className="text-muted-foreground text-xs">
@@ -104,7 +104,7 @@ export function BudgetAuditPanel() {
           </Button>
         </div>
         <div className="flex flex-col gap-1">
-          <span className="font-medium text-foreground text-xs">
+          <span className="text-foreground text-xs font-medium">
             {action?.label ?? "When cap is reached"}
           </span>
           <p className="text-muted-foreground text-xs">
@@ -132,8 +132,8 @@ export function BudgetAuditPanel() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-2 border-border border-t pt-4 first:border-t-0 first:pt-0">
-        <h3 className="font-medium text-foreground text-sm">
+      <section className="border-border flex flex-col gap-2 border-t pt-4 first:border-t-0 first:pt-0">
+        <h3 className="text-foreground text-sm font-medium">
           {retention?.label ?? "Audit retention (days)"}
         </h3>
         <p className="text-muted-foreground text-xs">

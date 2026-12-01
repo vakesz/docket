@@ -58,9 +58,9 @@ export function ProjectsPanel() {
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3">
-        <h2 className="font-medium text-base text-foreground">Your projects</h2>
+        <h2 className="text-foreground text-base font-medium">Your projects</h2>
         {projects.length === 0 ? (
-          <p className="rounded-2xl border border-border border-dashed bg-card p-6 text-center text-muted-foreground text-sm">
+          <p className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed p-6 text-center text-sm">
             No projects yet. Add one below — each project tracks one repo (GitHub) or one team
             project (Azure DevOps), and they all share the same sign-in.
           </p>
@@ -72,21 +72,21 @@ export function ProjectsPanel() {
               return (
                 <li
                   key={p.id}
-                  className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-4 shadow-sm"
+                  className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-4 shadow-sm"
                 >
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex flex-col gap-1">
                       <div className="flex flex-wrap items-baseline gap-2">
-                        <span className="font-medium text-foreground">{p.name}</span>
-                        <Badge variant="outline" className="uppercase tracking-wide">
+                        <span className="text-foreground font-medium">{p.name}</span>
+                        <Badge variant="outline" className="tracking-wide uppercase">
                           {p.providerKind.replace("_", " ")}
                         </Badge>
                         {isDefault ? (
-                          <Badge className="uppercase tracking-wide">default</Badge>
+                          <Badge className="tracking-wide uppercase">default</Badge>
                         ) : null}
                       </div>
                       {label ? (
-                        <p className="font-mono text-muted-foreground text-xs">{label}</p>
+                        <p className="text-muted-foreground font-mono text-xs">{label}</p>
                       ) : null}
                       {p.description ? (
                         <p className="text-muted-foreground text-xs">{p.description}</p>
@@ -141,7 +141,7 @@ export function ProjectsPanel() {
         ) : null}
       </section>
 
-      <div aria-hidden="true" className="my-2 h-px bg-border" />
+      <div aria-hidden="true" className="bg-border my-2 h-px" />
 
       <CreateProjectForm
         defaultMakeDefault={projects.length === 0}

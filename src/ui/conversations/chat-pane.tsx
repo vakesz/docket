@@ -166,13 +166,13 @@ export function ChatPane({ projectSlug, itemNumber }: { projectSlug: string; ite
   };
 
   return (
-    <div className="flex h-full flex-col bg-background">
-      <header className="flex items-center gap-2 border-border border-b px-3 py-2">
-        <h2 className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider">
+    <div className="bg-background flex h-full flex-col">
+      <header className="border-border flex items-center gap-2 border-b px-3 py-2">
+        <h2 className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase">
           Chat
         </h2>
         {conversation && (
-          <span className="font-mono text-[10px] text-muted-foreground/70">
+          <span className="text-muted-foreground/70 font-mono text-[10px]">
             tokens {conversation.tokensIn + conversation.tokensOut} · $
             {(conversation.costCents / 100).toFixed(3)}
           </span>
@@ -270,7 +270,7 @@ export function ChatPane({ projectSlug, itemNumber }: { projectSlug: string; ite
                     variant={notice.blocked ? "destructive" : "warning"}
                   >
                     <AlertDescription className="text-xs">
-                      <span className="font-medium uppercase tracking-wide">
+                      <span className="font-medium tracking-wide uppercase">
                         {notice.blocked ? "Blocked" : "Flagged"} · {notice.stage.replace("_", " ")}
                       </span>
                       <span className="ml-2">{notice.reason}</span>
@@ -285,7 +285,7 @@ export function ChatPane({ projectSlug, itemNumber }: { projectSlug: string; ite
               </Alert>
             )}
             {((!inFlight && proposalIds.length > 0) || streaming.question) && (
-              <div className="sticky bottom-0 -mx-3 mt-3 flex flex-col gap-2 border-border border-t bg-background/95 px-3 pt-2 pb-1 backdrop-blur-sm">
+              <div className="border-border bg-background/95 sticky bottom-0 -mx-3 mt-3 flex flex-col gap-2 border-t px-3 pt-2 pb-1 backdrop-blur-sm">
                 {!inFlight &&
                   proposalIds.map((id) => (
                     <ProposalCard
@@ -337,15 +337,15 @@ function ThinkingDots() {
   return (
     <output className="mb-3 flex items-center gap-1 px-3 py-2" aria-label="Thinking">
       <span
-        className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/70"
+        className="bg-muted-foreground/70 inline-block h-1.5 w-1.5 animate-bounce rounded-full"
         style={{ animationDelay: "0ms" }}
       />
       <span
-        className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/70"
+        className="bg-muted-foreground/70 inline-block h-1.5 w-1.5 animate-bounce rounded-full"
         style={{ animationDelay: "150ms" }}
       />
       <span
-        className="inline-block h-1.5 w-1.5 animate-bounce rounded-full bg-muted-foreground/70"
+        className="bg-muted-foreground/70 inline-block h-1.5 w-1.5 animate-bounce rounded-full"
         style={{ animationDelay: "300ms" }}
       />
     </output>

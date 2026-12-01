@@ -27,7 +27,7 @@ export function SettingsSidebar({
     <nav className="flex flex-col gap-4">
       {GROUPED.map((group) => (
         <div key={group.key} className="flex flex-col gap-1">
-          <div className="px-3 pb-1 font-medium font-mono text-[10px] text-muted-foreground uppercase tracking-[0.18em]">
+          <div className="text-muted-foreground px-3 pb-1 font-mono text-[10px] font-medium tracking-[0.18em] uppercase">
             {group.label}
           </div>
           {group.sections.map((section) => {
@@ -60,18 +60,18 @@ export function SettingsSidebar({
 
       {IS_DEV ? (
         <div className="flex flex-col gap-1">
-          <div className="px-3 pb-1 font-medium font-mono text-[10px] text-muted-foreground uppercase tracking-[0.18em]">
+          <div className="text-muted-foreground px-3 pb-1 font-mono text-[10px] font-medium tracking-[0.18em] uppercase">
             Dev tools
           </div>
           <a
             href="/setup-preview"
             target="_blank"
             rel="noreferrer"
-            className="flex items-center gap-3 rounded-xl px-3 py-2 text-left text-foreground text-sm transition-colors hover:bg-muted"
+            className="text-foreground hover:bg-muted flex items-center gap-3 rounded-xl px-3 py-2 text-left text-sm transition-colors"
           >
             <Wrench className="h-4 w-4 shrink-0" />
             <span className="flex-1 truncate font-medium">Setup wizard preview</span>
-            <ExternalLink className="h-3 w-3 shrink-0 text-muted-foreground" />
+            <ExternalLink className="text-muted-foreground h-3 w-3 shrink-0" />
           </a>
         </div>
       ) : null}

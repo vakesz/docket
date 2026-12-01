@@ -144,7 +144,7 @@ export function CreateItemForm({ projectSlug }: { projectSlug: string }) {
             <div className="grid grid-cols-[8rem_1fr] items-center gap-3">
               {creatableKinds.length > 1 ? (
                 <>
-                  <Label htmlFor={kindId} className="text-xs uppercase tracking-wide">
+                  <Label htmlFor={kindId} className="text-xs tracking-wide uppercase">
                     Kind
                   </Label>
                   <Select
@@ -169,7 +169,7 @@ export function CreateItemForm({ projectSlug }: { projectSlug: string }) {
                 </>
               ) : null}
 
-              <Label htmlFor={titleId} className="text-xs uppercase tracking-wide">
+              <Label htmlFor={titleId} className="text-xs tracking-wide uppercase">
                 Title
               </Label>
               <Input
@@ -182,7 +182,7 @@ export function CreateItemForm({ projectSlug }: { projectSlug: string }) {
                 disabled={propose.isPending}
               />
 
-              <Label htmlFor={descId} className="self-start text-xs uppercase tracking-wide">
+              <Label htmlFor={descId} className="self-start text-xs tracking-wide uppercase">
                 Description
               </Label>
               <Textarea
@@ -194,7 +194,7 @@ export function CreateItemForm({ projectSlug }: { projectSlug: string }) {
                 disabled={propose.isPending}
               />
 
-              <Label htmlFor={assigneeId} className="text-xs uppercase tracking-wide">
+              <Label htmlFor={assigneeId} className="text-xs tracking-wide uppercase">
                 Assignee
               </Label>
               <Input
@@ -206,7 +206,7 @@ export function CreateItemForm({ projectSlug }: { projectSlug: string }) {
                 disabled={propose.isPending}
               />
 
-              <Label htmlFor={tagsId} className="text-xs uppercase tracking-wide">
+              <Label htmlFor={tagsId} className="text-xs tracking-wide uppercase">
                 Tags
               </Label>
               <Input

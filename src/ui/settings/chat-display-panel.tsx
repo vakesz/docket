@@ -77,7 +77,7 @@ export function ChatDisplayPanel() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <Label className="font-medium text-foreground text-sm">Tool calls in chat</Label>
+        <Label className="text-foreground text-sm font-medium">Tool calls in chat</Label>
         <p className="text-muted-foreground text-xs">
           Controls how the agent's tool invocations appear inside the chat transcript. Stored on
           this device only.
@@ -94,15 +94,15 @@ export function ChatDisplayPanel() {
         </RadioGroup>
       </div>
 
-      <div className="flex flex-col gap-1 border-border border-t pt-6">
-        <Label htmlFor={sendOnEnterId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-1 border-t pt-6">
+        <Label htmlFor={sendOnEnterId} className="text-foreground text-sm font-medium">
           Send on Enter
         </Label>
         <p className="text-muted-foreground text-xs">
           When on, Enter sends a message and Shift+Enter inserts a newline. When off, Enter inserts
           a newline and Cmd/Ctrl+Enter sends.
         </p>
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={sendOnEnterId}
             checked={sendOnEnter}
@@ -113,8 +113,8 @@ export function ChatDisplayPanel() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <Label htmlFor={maxRoundsId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <Label htmlFor={maxRoundsId} className="text-foreground text-sm font-medium">
           Max agent tool-call rounds per turn
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -155,11 +155,11 @@ function ToolDisplayOption({
   return (
     <label
       htmlFor={id}
-      className="flex items-start gap-3 rounded-lg border border-border bg-card px-3 py-2 text-foreground text-sm hover:bg-muted"
+      className="border-border bg-card text-foreground hover:bg-muted flex items-start gap-3 rounded-lg border px-3 py-2 text-sm"
     >
       <RadioGroupItem id={id} value={option.value} className="mt-1" />
       <span className="flex flex-col">
-        <span className="font-medium text-foreground">{option.label}</span>
+        <span className="text-foreground font-medium">{option.label}</span>
         <span className="text-muted-foreground text-xs">{option.helper}</span>
       </span>
     </label>

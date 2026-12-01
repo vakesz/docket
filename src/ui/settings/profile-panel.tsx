@@ -39,8 +39,8 @@ export function ProfilePanel() {
     <div className="flex flex-col gap-6">
       <DefaultProjectPicker />
 
-      <div className="flex flex-col gap-1 border-border border-t pt-6">
-        <Label htmlFor={themeId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-1 border-t pt-6">
+        <Label htmlFor={themeId} className="text-foreground text-sm font-medium">
           Theme
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -52,8 +52,8 @@ export function ProfilePanel() {
         </div>
       </div>
 
-      <div className="flex flex-col gap-1 border-border border-t pt-6">
-        <Label htmlFor={tzId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-1 border-t pt-6">
+        <Label htmlFor={tzId} className="text-foreground text-sm font-medium">
           Display time zone
         </Label>
         <p className="text-muted-foreground text-xs">

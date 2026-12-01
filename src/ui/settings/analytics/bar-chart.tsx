@@ -7,10 +7,10 @@ export function BarChart({ buckets, peakCost }: { buckets: Bucket[]; peakCost: n
   if (buckets.length === 0) return null;
   const peak = peakCost > 0 ? peakCost : 1;
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+    <div className="border-border bg-card rounded-2xl border p-4 shadow-sm">
       <div className="mb-2 flex items-baseline justify-between">
-        <h4 className="font-medium text-foreground text-sm">Daily spend</h4>
-        <div className="flex items-center gap-3 text-[10px] text-muted-foreground uppercase tracking-wide">
+        <h4 className="text-foreground text-sm font-medium">Daily spend</h4>
+        <div className="text-muted-foreground flex items-center gap-3 text-[10px] tracking-wide uppercase">
           <LegendDot color="bg-primary/70" label="Chat" />
           <LegendDot color="bg-chart-1/80" label="Guardrail" />
           <span>peak ${(peak / 100).toFixed(2)}</span>
@@ -29,18 +29,18 @@ export function BarChart({ buckets, peakCost }: { buckets: Bucket[]; peakCost: n
               title={`${b.date}: chat $${(b.costCents / 100).toFixed(3)} · guardrail $${(b.guardrailCostCents / 100).toFixed(3)} · ${b.conversations} conv`}
             >
               <div
-                className="w-full bg-chart-1/80 transition-colors group-hover:bg-chart-1"
+                className="bg-chart-1/80 group-hover:bg-chart-1 w-full transition-colors"
                 style={{ height: `${guardShare}%` }}
               />
               <div
-                className="w-full rounded-t bg-primary/70 transition-colors group-hover:bg-primary"
+                className="bg-primary/70 group-hover:bg-primary w-full rounded-t transition-colors"
                 style={{ height: `${Math.max(chatShare, total > 0 && b.costCents > 0 ? 2 : 0)}%` }}
               />
             </div>
           );
         })}
       </div>
-      <div className="mt-2 flex justify-between font-mono text-[10px] text-muted-foreground/70">
+      <div className="text-muted-foreground/70 mt-2 flex justify-between font-mono text-[10px]">
         <span>{buckets[0]?.date}</span>
         <span>{buckets[buckets.length - 1]?.date}</span>
       </div>

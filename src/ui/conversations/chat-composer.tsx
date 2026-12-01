@@ -57,7 +57,7 @@ export function ChatComposer({
       }}
       className="border-border border-t p-2"
     >
-      <p className="mb-1 text-[10px] text-muted-foreground/70">
+      <p className="text-muted-foreground/70 mb-1 text-[10px]">
         {hasActiveQuestion
           ? "Pick from the card above — or type free text and it'll be sent as your answer."
           : "Ask the agent to comment, transition, or rewrite — changes appear as cards to confirm."}
@@ -94,7 +94,7 @@ export function ChatComposer({
               onClick={onStop}
               className={cn(
                 MICRO_CAPS_BUTTON,
-                "border border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive",
+                "border-destructive/40 text-destructive hover:bg-destructive/10 hover:text-destructive border",
               )}
               title="Stop generation"
             >

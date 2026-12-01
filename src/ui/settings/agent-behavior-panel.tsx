@@ -24,7 +24,7 @@ export function AgentBehaviorPanel({ projectSlug }: { projectSlug: string }) {
   return (
     <div className="flex flex-col gap-10">
       <RecommendationsSection projectSlug={projectSlug} />
-      <div aria-hidden="true" className="h-px bg-border" />
+      <div aria-hidden="true" className="bg-border h-px" />
       <AutoAcceptSection projectSlug={projectSlug} />
     </div>
   );
@@ -93,7 +93,7 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h3 className="font-medium text-base text-foreground">Recommendation modes</h3>
+        <h3 className="text-foreground text-base font-medium">Recommendation modes</h3>
         <p className="text-muted-foreground text-xs">
           Toggle the agent's recommendation modes and tune the code-snippet caps the post-processor
           enforces.
@@ -101,7 +101,7 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
       </header>
 
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={likelyId}
             checked={likelyResolvedEnabled}
@@ -119,8 +119,8 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <div className="flex items-center gap-2 text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={dupId}
             checked={duplicateEnabled}
@@ -137,8 +137,8 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <Label htmlFor={thresholdId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <Label htmlFor={thresholdId} className="text-foreground text-sm font-medium">
           Duplicate similarity threshold (%)
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -159,8 +159,8 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
         />
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <div className="flex items-center gap-2 text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={codeId}
             checked={codeExamplesEnabled}
@@ -179,7 +179,7 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor={maxLinesId} className="font-medium text-foreground text-sm">
+        <Label htmlFor={maxLinesId} className="text-foreground text-sm font-medium">
           Max lines per snippet
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -201,7 +201,7 @@ function RecommendationsSection({ projectSlug }: { projectSlug: string }) {
       </div>
 
       <div className="flex flex-col gap-2">
-        <Label htmlFor={maxSnippetsId} className="font-medium text-foreground text-sm">
+        <Label htmlFor={maxSnippetsId} className="text-foreground text-sm font-medium">
           Max snippets per reply
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -308,7 +308,7 @@ function AutoAcceptSection({ projectSlug }: { projectSlug: string }) {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h3 className="font-medium text-base text-foreground">Auto-accept</h3>
+        <h3 className="text-foreground text-base font-medium">Auto-accept</h3>
         <p className="text-muted-foreground text-xs">
           UI-origin comments and reactions always auto-confirm — that's the architectural floor, not
           a toggle. The switches below opt this project into auto-accept for additional local-DB
@@ -365,11 +365,11 @@ function AutoAcceptRow({
   const id = useId();
   return (
     <li className="flex flex-col gap-1">
-      <div className="flex items-center gap-2 text-foreground text-sm">
+      <div className="text-foreground flex items-center gap-2 text-sm">
         <Switch id={id} checked={checked} disabled={disabled} onCheckedChange={onToggle} />
         <Label htmlFor={id}>{kind.label}</Label>
       </div>
-      <p className="ml-6 text-muted-foreground text-xs">{kind.hint}</p>
+      <p className="text-muted-foreground ml-6 text-xs">{kind.hint}</p>
     </li>
   );
 }

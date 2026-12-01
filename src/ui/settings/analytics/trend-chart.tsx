@@ -96,10 +96,10 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
   const hoveredAvg = hover !== null ? (trend.movingAverage[hover] ?? null) : null;
 
   return (
-    <div className="rounded-2xl border border-border bg-card p-4 shadow-sm">
+    <div className="border-border bg-card rounded-2xl border p-4 shadow-sm">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
-        <h4 className="font-medium text-foreground text-sm">Trends</h4>
-        <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] text-muted-foreground uppercase tracking-wide">
+        <h4 className="text-foreground text-sm font-medium">Trends</h4>
+        <div className="text-muted-foreground flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-wide uppercase">
           <LegendDot color="bg-primary" label="Chat spend" />
           <LegendDot color="bg-chart-1" label="Guardrail spend" />
           <LegendDot color="bg-primary/50" label="7-day avg" dashed />
@@ -155,7 +155,7 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
         <polyline points={costArea} className="fill-accent/15 stroke-none" />
         <polyline
           points={costLine}
-          className="fill-none stroke-accent"
+          className="stroke-accent fill-none"
           strokeWidth={2}
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -163,7 +163,7 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
         {/* guardrail spend (separate line, same y-axis) */}
         <polyline
           points={guardrailCostLine}
-          className="fill-none stroke-chart-1"
+          className="stroke-chart-1 fill-none"
           strokeWidth={1.5}
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -171,7 +171,7 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
         {/* moving average */}
         <polyline
           points={avgLine}
-          className="fill-none stroke-accent/70"
+          className="stroke-accent/70 fill-none"
           strokeWidth={1.5}
           strokeDasharray="4 4"
           strokeLinejoin="round"
@@ -180,14 +180,14 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
         {/* tokens */}
         <polyline
           points={tokensInLine}
-          className="fill-none stroke-muted-foreground"
+          className="stroke-muted-foreground fill-none"
           strokeWidth={1.25}
           strokeLinejoin="round"
           strokeLinecap="round"
         />
         <polyline
           points={tokensOutLine}
-          className="fill-none stroke-muted-foreground/70"
+          className="stroke-muted-foreground/70 fill-none"
           strokeWidth={1.25}
           strokeDasharray="2 3"
           strokeLinejoin="round"
@@ -239,7 +239,7 @@ export function TrendChart({ buckets }: { buckets: Bucket[] }) {
           </g>
         ) : null}
       </svg>
-      <div className="mt-2 flex flex-wrap items-center gap-3 font-mono text-[10px] text-muted-foreground">
+      <div className="text-muted-foreground mt-2 flex flex-wrap items-center gap-3 font-mono text-[10px]">
         {hovered ? (
           <>
             <span className="text-foreground">{hovered.date}</span>

@@ -108,7 +108,7 @@ export function ProposalCard({
 
   if (query.isPending) {
     return (
-      <section className="rounded border border-border bg-card px-3 py-2 text-muted-foreground text-xs">
+      <section className="border-border bg-card text-muted-foreground rounded border px-3 py-2 text-xs">
         Loading proposal…
       </section>
     );
@@ -158,7 +158,7 @@ export function ProposalCard({
   return (
     <section
       className={cn(
-        "rounded border bg-card text-foreground text-sm",
+        "bg-card text-foreground rounded border text-sm",
         isPending ? "border-primary" : "border-border",
       )}
     >
@@ -172,17 +172,17 @@ export function ProposalCard({
           <ChevronDown
             className={cn("h-3 w-3 shrink-0 transition-transform", open ? "" : "-rotate-90")}
           />
-          <Badge className="font-mono uppercase tracking-wider">propose</Badge>
+          <Badge className="font-mono tracking-wider uppercase">propose</Badge>
           <span className="truncate font-medium">{kindLabel}</span>
           {row.providerItemId ? (
-            <span className="truncate font-mono text-[11px] text-muted-foreground/70">
+            <span className="text-muted-foreground/70 truncate font-mono text-[11px]">
               {row.providerItemId}
             </span>
           ) : null}
         </button>
 
         {pill ? (
-          <Badge variant={pill.variant} className="uppercase tracking-wide">
+          <Badge variant={pill.variant} className="tracking-wide uppercase">
             {pill.text}
           </Badge>
         ) : null}
@@ -235,7 +235,7 @@ export function ProposalCard({
 
       {isFailed && row.errorMessage ? (
         <div className="border-border border-t px-3 py-2">
-          <p className="mb-1 text-muted-foreground text-xs uppercase tracking-wide">
+          <p className="text-muted-foreground mb-1 text-xs tracking-wide uppercase">
             Provider error
           </p>
           <Alert variant="destructive">

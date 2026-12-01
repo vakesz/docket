@@ -120,7 +120,7 @@ export function TimezonePicker({
           className={cn("w-full max-w-md justify-between font-normal")}
         >
           <span className="truncate">{selectedLabel}</span>
-          <ChevronDown aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+          <ChevronDown aria-hidden className="text-muted-foreground size-4 shrink-0" />
         </Button>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-(--radix-popover-trigger-width) p-0">
@@ -139,7 +139,7 @@ export function TimezonePicker({
               >
                 <span className="min-w-0 flex-1 truncate font-mono text-xs">{browserLabel()}</span>
                 {BROWSER_OFFSET ? (
-                  <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                  <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
                     {BROWSER_OFFSET}
                   </span>
                 ) : null}
@@ -156,7 +156,7 @@ export function TimezonePicker({
                 >
                   <span className="min-w-0 flex-1 truncate font-mono text-xs">{zone.id}</span>
                   {zone.offset ? (
-                    <span className="shrink-0 font-mono text-[10px] text-muted-foreground">
+                    <span className="text-muted-foreground shrink-0 font-mono text-[10px]">
                       {zone.offset}
                     </span>
                   ) : null}

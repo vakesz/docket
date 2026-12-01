@@ -28,8 +28,8 @@ export default function SetupPreviewPage() {
     oauth: spec.oauth,
   }));
   return (
-    <main className="relative h-full overflow-y-auto bg-background text-foreground">
-      <p className="fixed top-2 left-1/2 z-10 -translate-x-1/2 rounded-md border border-border bg-muted px-3 py-1.5 text-muted-foreground text-xs shadow-sm">
+    <main className="bg-background text-foreground relative h-full overflow-y-auto">
+      <p className="border-border bg-muted text-muted-foreground fixed top-2 left-1/2 z-10 -translate-x-1/2 rounded-md border px-3 py-1.5 text-xs shadow-sm">
         Preview mode — read-only, navigation only.
       </p>
       <SetupWizardForm

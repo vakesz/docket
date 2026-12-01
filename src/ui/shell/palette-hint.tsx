@@ -19,7 +19,7 @@ export function PaletteHint({ className }: { className?: string }) {
 
   return (
     <span
-      className={cn("hidden text-[10px] text-muted-foreground/70 sm:inline", className)}
+      className={cn("text-muted-foreground/70 hidden text-[10px] sm:inline", className)}
       aria-hidden="true"
       title="Open command palette"
     >

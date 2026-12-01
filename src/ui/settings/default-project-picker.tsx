@@ -46,11 +46,11 @@ export function DefaultProjectPicker() {
 
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={fieldId} className="font-medium text-foreground text-sm">
+      <Label htmlFor={fieldId} className="text-foreground text-sm font-medium">
         Default project
       </Label>
       <p className="text-muted-foreground text-xs">
-        Where <code className="rounded bg-muted px-1 text-foreground">/</code> takes you on every
+        Where <code className="bg-muted text-foreground rounded px-1">/</code> takes you on every
         visit. Falls back to your most-recently-touched project when unset.
       </p>
       <Select
