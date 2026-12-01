@@ -21,8 +21,8 @@ export default function ProjectError({
 
   return (
     <div className="flex min-h-[60vh] items-center justify-center p-6">
-      <div className="flex w-full max-w-md flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-foreground shadow-sm">
-        <h1 className="font-semibold text-lg">Project page failed to load</h1>
+      <div className="border-border bg-card text-foreground flex w-full max-w-md flex-col gap-4 rounded-2xl border p-6 shadow-sm">
+        <h1 className="text-lg font-semibold">Project page failed to load</h1>
         <p className="text-muted-foreground text-sm">{error.message || "Something went wrong."}</p>
         {error.digest ? (
           <p className="text-muted-foreground/70 text-xs">

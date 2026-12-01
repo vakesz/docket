@@ -62,7 +62,7 @@ export default async function ProjectLayout({
   }));
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-background text-foreground">
+    <div className="bg-background text-foreground flex h-screen flex-col overflow-hidden">
       <SidebarDrawerProvider>
         <TopBar
           projects={projectOptions}

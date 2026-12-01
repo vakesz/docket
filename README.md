@@ -36,9 +36,9 @@ $EDITOR .env   # PUBLIC_BASE_URL, POSTGRES_PASSWORD, DEV_GITHUB_*, DEV_OPENAI_AP
 docker compose up -d
 ```
 
-| Volume | Contents |
-| --- | --- |
-| `db-data` | Postgres data directory |
+| Volume           | Contents                                                                        |
+| ---------------- | ------------------------------------------------------------------------------- |
+| `db-data`        | Postgres data directory                                                         |
 | `docket-secrets` | `AUTH_SECRET` + `SECRETS_KEY` — persists across `down`, wiped only by `down -v` |
 
 ```bash
@@ -83,10 +83,10 @@ pnpm db:studio           # browse the DB
 
 ## Providers
 
-| Provider | Sign-in | Notes |
-| --- | --- | --- |
-| **GitHub** | OAuth | Issues + PRs. Backlog grouped by state bucket. PR-link discovery. Enterprise via `baseUrl`. |
-| **Azure DevOps** | OAuth via Microsoft Entra ID | Work items grouped Epic → Feature → Story → Task → Bug. Markdown ↔ HTML round-trip. |
+| Provider         | Sign-in                      | Notes                                                                                       |
+| ---------------- | ---------------------------- | ------------------------------------------------------------------------------------------- |
+| **GitHub**       | OAuth                        | Issues + PRs. Backlog grouped by state bucket. PR-link discovery. Enterprise via `baseUrl`. |
+| **Azure DevOps** | OAuth via Microsoft Entra ID | Work items grouped Epic → Feature → Story → Task → Bug. Markdown ↔ HTML round-trip.         |
 
 Adding a new provider (Jira, Linear, …) is an isolated `src/providers/<name>/` package plus two registry entries. LLM vendors follow the same pattern with a new adapter in `src/agent/llm/`. Walkthroughs: [docs/ADDING_A_PROVIDER.md](docs/ADDING_A_PROVIDER.md), [docs/ADDING_AN_LLM.md](docs/ADDING_AN_LLM.md).
 

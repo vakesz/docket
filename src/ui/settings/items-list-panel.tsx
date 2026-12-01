@@ -121,20 +121,20 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-4">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Recently viewed</h3>
+          <h3 className="text-foreground text-sm font-medium">Recently viewed</h3>
           <p className="text-muted-foreground text-xs">
             Pin recently-opened items to the top of the backlog so you can hop back without
             scrolling. Stored per-device — your other browsers won't see the same list.
           </p>
         </header>
 
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch id={recentEnabledId} checked={recentEnabled} onCheckedChange={setRecentEnabled} />
           <Label htmlFor={recentEnabledId}>{recentEnabled ? "Visible" : "Hidden"}</Label>
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={recentLimitId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={recentLimitId} className="text-foreground text-sm font-medium">
             Maximum recents to show
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -154,16 +154,16 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-border border-t pt-6">
+      <section className="border-border flex flex-col gap-4 border-t pt-6">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Filter bar defaults</h3>
+          <h3 className="text-foreground text-sm font-medium">Filter bar defaults</h3>
           <p className="text-muted-foreground text-xs">
             Initial sort, state bucket, and assignee/tag chip behavior on the backlog filter bar.
           </p>
         </header>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={sortId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={sortId} className="text-foreground text-sm font-medium">
             Default sort
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -193,7 +193,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={stateId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={stateId} className="text-foreground text-sm font-medium">
             Default state filter
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -222,12 +222,12 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label className="font-medium text-foreground text-sm">Show Archived bucket</Label>
+          <Label className="text-foreground text-sm font-medium">Show Archived bucket</Label>
           <p className="text-muted-foreground text-xs">
             When on, the filter bar offers an Archived bucket alongside Open / Closed / All.
             Archived rows remain reachable via the All-states bucket either way.
           </p>
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={archivedId}
               checked={showArchivedBucket}
@@ -241,7 +241,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={assigneeStyleId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={assigneeStyleId} className="text-foreground text-sm font-medium">
             Assignee selector style
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -269,12 +269,12 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label className="font-medium text-foreground text-sm">Show assignee avatars</Label>
+          <Label className="text-foreground text-sm font-medium">Show assignee avatars</Label>
           <p className="text-muted-foreground text-xs">
             When on, assignee chips render with the user's profile picture pulled from the provider.{" "}
             {avatarSupportLabel} Turn off to show only the username.
           </p>
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={showAvatarsId}
               checked={showAvatars}
@@ -288,7 +288,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={maxTagsId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={maxTagsId} className="text-foreground text-sm font-medium">
             Max tag chips shown
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -309,7 +309,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={maxAssigneesId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={maxAssigneesId} className="text-foreground text-sm font-medium">
             Max assignee chips shown
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -330,16 +330,16 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
       </section>
 
-      <section className="flex flex-col gap-4 border-border border-t pt-6">
+      <section className="border-border flex flex-col gap-4 border-t pt-6">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Row appearance</h3>
+          <h3 className="text-foreground text-sm font-medium">Row appearance</h3>
           <p className="text-muted-foreground text-xs">
             How tightly packed each backlog row renders.
           </p>
         </header>
 
         <div className="flex flex-col gap-1">
-          <Label htmlFor={densityId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={densityId} className="text-foreground text-sm font-medium">
             Row density
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -364,18 +364,18 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
         </div>
       </section>
 
-      <section className="flex flex-col gap-3 border-border border-t pt-6">
+      <section className="border-border flex flex-col gap-3 border-t pt-6">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Staleness indicator</h3>
+          <h3 className="text-foreground text-sm font-medium">Staleness indicator</h3>
           <p className="text-muted-foreground text-xs">
             Backlog rows tint amber once an item has been untouched past the threshold, and red at
             2x. The detail-page header shows the same age stamp. Project default:{" "}
-            <span className="font-medium text-foreground">{projectThresholdLabel}</span>.
+            <span className="text-foreground font-medium">{projectThresholdLabel}</span>.
           </p>
         </header>
 
         <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={overrideId}
               checked={overrideOn}
@@ -387,7 +387,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
             </Label>
           </div>
           {overrideOn ? (
-            <p className="inline-flex items-start gap-1.5 text-primary text-xs">
+            <p className="text-primary inline-flex items-start gap-1.5 text-xs">
               <AlertTriangle aria-hidden className="mt-0.5 size-3 shrink-0" />
               <span>
                 Not recommended — your override replaces the project default for every project you
@@ -404,14 +404,14 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
 
         {overrideOn ? (
           <div className="flex flex-col gap-1">
-            <Label className="font-medium text-foreground text-sm">
+            <Label className="text-foreground text-sm font-medium">
               Show staleness indicator (mine)
             </Label>
             <p className="text-muted-foreground text-xs">
               When off, the freshness tint and detail-page age badge are hidden for me on every
               project — even if a project's own default is positive.
             </p>
-            <div className="flex items-center gap-2 text-foreground text-sm">
+            <div className="text-foreground flex items-center gap-2 text-sm">
               <Switch
                 id={indicatorId}
                 checked={indicatorOn}
@@ -425,7 +425,7 @@ export function ItemsListPanel({ projectSlug }: { projectSlug: string | null }) 
 
         {overrideOn && indicatorOn ? (
           <div className="flex flex-col gap-1">
-            <Label htmlFor={thresholdId} className="font-medium text-foreground text-sm">
+            <Label htmlFor={thresholdId} className="text-foreground text-sm font-medium">
               My threshold (days)
             </Label>
             <p className="text-muted-foreground text-xs">

@@ -129,7 +129,7 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
     <div className="flex flex-col gap-8">
       <form onSubmit={onSubmitLlm} className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
-          <Label htmlFor={providerSelectId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={providerSelectId} className="text-foreground text-sm font-medium">
             Default provider
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -158,8 +158,8 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
           </Select>
         </div>
 
-        <div className="flex flex-col gap-2 border-border border-t pt-6">
-          <Label htmlFor={temperatureId} className="font-medium text-foreground text-sm">
+        <div className="border-border flex flex-col gap-2 border-t pt-6">
+          <Label htmlFor={temperatureId} className="text-foreground text-sm font-medium">
             Sampling temperature
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -194,10 +194,10 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
 
       <form
         onSubmit={onSubmitCompaction}
-        className="flex flex-col gap-4 border-border border-t pt-6"
+        className="border-border flex flex-col gap-4 border-t pt-6"
       >
         <div>
-          <h3 className="font-medium text-foreground text-sm">Conversation compaction</h3>
+          <h3 className="text-foreground text-sm font-medium">Conversation compaction</h3>
           <p className="text-muted-foreground text-xs">
             Long threads can exceed the model's context window. When auto-compaction is on, older
             turns are folded into a summary as soon as the transcript crosses the token threshold.
@@ -205,7 +205,7 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={compactEnabledId}
             checked={compactEnabled}
@@ -218,7 +218,7 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor={thresholdId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={thresholdId} className="text-foreground text-sm font-medium">
             Token threshold
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -242,7 +242,7 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor={keepId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={keepId} className="text-foreground text-sm font-medium">
             Recent turns to keep verbatim
           </Label>
           <p className="text-muted-foreground text-xs">
@@ -265,7 +265,7 @@ export function ProjectLlmPanel({ projectSlug }: { projectSlug: string }) {
         </div>
 
         <div className="flex flex-col gap-2">
-          <Label htmlFor={strategyId} className="font-medium text-foreground text-sm">
+          <Label htmlFor={strategyId} className="text-foreground text-sm font-medium">
             Strategy
           </Label>
           <p className="text-muted-foreground text-xs">

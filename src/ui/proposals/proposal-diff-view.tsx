@@ -168,7 +168,7 @@ export function ProposalDiffView({ diff }: { diff: ProposalDiff }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-baseline gap-2">
-      <span className="w-24 shrink-0 text-muted-foreground text-xs uppercase tracking-wide">
+      <span className="text-muted-foreground w-24 shrink-0 text-xs tracking-wide uppercase">
         {label}
       </span>
       <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-1 break-words">
@@ -190,8 +190,8 @@ function Pill({
       variant={tone === "primary" ? "default" : "secondary"}
       className={
         tone === "primary"
-          ? "bg-primary/10 text-primary uppercase tracking-wide"
-          : "uppercase tracking-wide"
+          ? "bg-primary/10 text-primary tracking-wide uppercase"
+          : "tracking-wide uppercase"
       }
     >
       {children}
@@ -214,13 +214,13 @@ function DiffBlock({
   const isEmpty = body.trim().length === 0;
   return (
     <div className={`flex min-w-0 flex-col gap-1 rounded-md border ${border} p-2`}>
-      <span className="text-muted-foreground text-xs uppercase tracking-wide">{label}</span>
+      <span className="text-muted-foreground text-xs tracking-wide uppercase">{label}</span>
       {isEmpty ? (
         <span className="text-muted-foreground/70 text-xs italic">(empty)</span>
       ) : markdown ? (
         <MarkdownLazy source={body} className="text-xs" />
       ) : (
-        <pre className="whitespace-pre-wrap break-words text-xs">{body}</pre>
+        <pre className="text-xs break-words whitespace-pre-wrap">{body}</pre>
       )}
     </div>
   );

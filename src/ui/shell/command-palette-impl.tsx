@@ -389,7 +389,7 @@ export function CommandPaletteImpl({
             ) : null}
           </CommandList>
           <CommandSeparator />
-          <div className="px-3 py-2 text-muted-foreground/70 text-xs uppercase tracking-wide">
+          <div className="text-muted-foreground/70 px-3 py-2 text-xs tracking-wide uppercase">
             {shortcut("K")} · Esc to close
           </div>
         </Command>
@@ -405,13 +405,13 @@ function CommandRow({ command, onSelect }: { command: PaletteCommand; onSelect: 
   return (
     <CommandItem value={value} onSelect={onSelect}>
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="truncate text-foreground">{command.label}</span>
+        <span className="text-foreground truncate">{command.label}</span>
         {command.description ? (
-          <span className="truncate text-muted-foreground/70 text-xs">{command.description}</span>
+          <span className="text-muted-foreground/70 truncate text-xs">{command.description}</span>
         ) : null}
       </span>
       {command.hint ? (
-        <kbd className="ml-auto rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+        <kbd className="border-border bg-background text-muted-foreground ml-auto rounded border px-1.5 py-0.5 font-mono text-[10px]">
           {command.hint}
         </kbd>
       ) : null}
@@ -422,11 +422,11 @@ function CommandRow({ command, onSelect }: { command: PaletteCommand; onSelect: 
 function ItemRow({ item, onSelect }: { item: ItemSummary; onSelect: () => void }) {
   return (
     <CommandItem value={`${item.providerItemId} ${item.title}`} onSelect={onSelect}>
-      <span className="text-muted-foreground text-xs uppercase tracking-wide">
+      <span className="text-muted-foreground text-xs tracking-wide uppercase">
         {formatKind(item.kind)}
       </span>
       <span className="ml-2 truncate">{item.title}</span>
-      <span className="ml-auto font-mono text-[10px] text-muted-foreground/70">
+      <span className="text-muted-foreground/70 ml-auto font-mono text-[10px]">
         #{item.itemNumber}
       </span>
     </CommandItem>

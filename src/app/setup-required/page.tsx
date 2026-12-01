@@ -77,7 +77,7 @@ export default async function SetupRequiredPage() {
   }));
 
   return (
-    <main className="h-full overflow-y-auto bg-background text-foreground">
+    <main className="bg-background text-foreground h-full overflow-y-auto">
       <SetupWizardForm
         publicBaseUrl={baseUrl}
         oauthCards={oauthCards}

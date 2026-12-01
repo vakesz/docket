@@ -201,7 +201,7 @@ export function PromptsPanel() {
           if (items.length === 0) return null;
           return (
             <div key={group.key} className="flex flex-col gap-1">
-              <div className="px-2 font-mono text-[11px] text-muted-foreground uppercase tracking-[0.18em]">
+              <div className="text-muted-foreground px-2 font-mono text-[11px] tracking-[0.18em] uppercase">
                 {group.label}
               </div>
               {items.map((field) => (
@@ -212,7 +212,7 @@ export function PromptsPanel() {
                   className={cn(
                     "rounded-md px-2 py-1.5 text-left text-sm transition-colors",
                     active === field.key
-                      ? "bg-muted font-medium text-foreground"
+                      ? "bg-muted text-foreground font-medium"
                       : "text-muted-foreground hover:bg-muted/50 hover:text-foreground",
                   )}
                   aria-current={active === field.key ? "true" : undefined}
@@ -238,7 +238,7 @@ export function PromptsPanel() {
           onChange={(next) => setDrafts((prev) => ({ ...prev, [activeField.key]: next }))}
         />
 
-        <div className="flex flex-wrap items-center gap-3 border-border border-t pt-4">
+        <div className="border-border flex flex-wrap items-center gap-3 border-t pt-4">
           <Button type="submit" disabled={update.isPending || reset.isPending || !dirty}>
             {update.isPending ? "Saving…" : "Save all"}
           </Button>
@@ -292,7 +292,7 @@ function PromptField({
   const id = useId();
   return (
     <div className="flex flex-col gap-2">
-      <Label htmlFor={id} className="font-medium text-foreground text-sm">
+      <Label htmlFor={id} className="text-foreground text-sm font-medium">
         {field.label}
       </Label>
       <p className="text-muted-foreground text-xs">{field.hint}</p>

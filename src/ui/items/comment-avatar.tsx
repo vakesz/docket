@@ -16,7 +16,7 @@ export function CommentAvatar({
   return (
     <span
       aria-hidden="true"
-      className="relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-background/40 font-medium font-sans text-muted-foreground/70 text-xs"
+      className="bg-background/40 text-muted-foreground/70 relative flex size-7 shrink-0 items-center justify-center overflow-hidden rounded-full font-sans text-xs font-medium"
     >
       <span>{initial}</span>
       {url ? (

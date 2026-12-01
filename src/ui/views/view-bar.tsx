@@ -103,10 +103,10 @@ export function ViewBar({ projectSlug }: Props) {
   }
 
   return (
-    <section className="flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 text-sm shadow-sm">
+    <section className="border-border bg-card flex flex-col gap-3 rounded-2xl border p-3 text-sm shadow-sm">
       <div className="flex flex-wrap items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-muted-foreground/70 text-xs uppercase tracking-wide">View</span>
+          <span className="text-muted-foreground/70 text-xs tracking-wide uppercase">View</span>
           <Select
             value={activeViewId === "" ? NO_VIEW : activeViewId}
             onValueChange={(next) => navigateWith({ viewId: next === NO_VIEW ? undefined : next })}
@@ -136,7 +136,7 @@ export function ViewBar({ projectSlug }: Props) {
                 "rounded-full px-3 py-1 text-xs transition-colors",
                 bucket === b
                   ? "bg-primary text-primary-foreground"
-                  : "border border-border text-muted-foreground hover:bg-muted",
+                  : "border-border text-muted-foreground hover:bg-muted border",
               )}
               disabled={activeView !== null}
               title={

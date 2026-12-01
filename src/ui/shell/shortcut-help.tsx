@@ -58,7 +58,7 @@ export function ShortcutHelp() {
             Globally-bound keys for the workspace.
           </DialogDescription>
         </DialogHeader>
-        <ul className="flex flex-col divide-y divide-border">
+        <ul className="divide-border flex flex-col divide-y">
           {SHORTCUTS.map((s) => (
             <li key={s.label} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
               <span className="text-foreground">{s.label}</span>
@@ -66,7 +66,7 @@ export function ShortcutHelp() {
                 {s.keys.map((k) => (
                   <kbd
                     key={`${s.label}-${k}`}
-                    className="rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground"
+                    className="border-border bg-background text-muted-foreground rounded border px-1.5 py-0.5 font-mono text-[10px]"
                   >
                     {k === "mod" ? modKey : k}
                   </kbd>

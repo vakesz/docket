@@ -18,10 +18,10 @@ vendor, stop and re-read this — that's a leak the arch tests under
 
 Two flavors of "add an LLM," easy to confuse:
 
-| You want… | Do |
-| --- | --- |
+| You want…                                                                                                                                                      | Do                                                          |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
 | Use an existing wired vendor (e.g. another OpenAI-compatible endpoint, an Azure AI Foundry deployment, a self-hosted Ollama proxy that speaks the OpenAI API). | **Add a row** in Settings → LLM providers. No code changes. |
-| Add support for a vendor whose API doesn't already have a wired adapter (Anthropic, Gemini, Bedrock, Cohere, …). | **Add an adapter** (this guide). |
+| Add support for a vendor whose API doesn't already have a wired adapter (Anthropic, Gemini, Bedrock, Cohere, …).                                               | **Add an adapter** (this guide).                            |
 
 The OpenAI adapter handles every endpoint that speaks the OpenAI Responses
 API — that includes Azure AI Foundry, vLLM, Ollama's OpenAI-compatible
@@ -160,7 +160,13 @@ swap the SDK calls. Required behaviors:
 ```ts
 // src/agent/llm/anthropic.ts
 import Anthropic from "@anthropic-ai/sdk";
-import type { LlmAdapter, LlmEvent, LlmRequest, LlmToolCall, LlmToolResult } from "@/agent/llm/types";
+import type {
+  LlmAdapter,
+  LlmEvent,
+  LlmRequest,
+  LlmToolCall,
+  LlmToolResult,
+} from "@/agent/llm/types";
 
 export type AnthropicAdapterConfig = {
   apiKey: string;
@@ -178,7 +184,9 @@ export class AnthropicAdapter implements LlmAdapter {
   private readonly client: Anthropic;
   // …
 
-  constructor(config: AnthropicAdapterConfig) { /* … */ }
+  constructor(config: AnthropicAdapterConfig) {
+    /* … */
+  }
 
   async *streamMessages(req: LlmRequest): AsyncIterable<LlmEvent> {
     // 1. Translate req.messages + req.tools into the SDK shape
@@ -219,7 +227,9 @@ export function buildAdapter(row: LlmProvider, opts = {}): LlmAdapter {
   const apiKey = decryptSecret(row.apiKey);
   switch (row.kind) {
     case "openai":
-      return new OpenAiAdapter({ /* … */ });
+      return new OpenAiAdapter({
+        /* … */
+      });
     case "anthropic":
       return new AnthropicAdapter({
         apiKey,
@@ -337,7 +347,7 @@ must not undermine:
    other runtime-only text in the system + ticket-snapshot prefix. The
    prefix is built in `src/agent/prompt.ts` and passed through
    `src/agent/loop.ts`. Per-turn dynamic content (recent messages, tool
-   results) lives *after* the prefix.
+   results) lives _after_ the prefix.
 2. **Stable tool order.** The ordered tool schema list in
    `src/agent/tools/registry.ts:TOOL_ORDER` is part of the cache key.
    Reordering invalidates every open conversation's prompt cache. Pinned

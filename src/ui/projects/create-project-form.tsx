@@ -133,9 +133,9 @@ export function CreateProjectForm({ defaultMakeDefault = true, onCreated }: Prop
   return (
     <form
       onSubmit={onSubmit}
-      className="flex flex-col gap-4 rounded-2xl border border-border bg-card p-6 text-sm shadow-sm"
+      className="border-border bg-card flex flex-col gap-4 rounded-2xl border p-6 text-sm shadow-sm"
     >
-      <h2 className="font-medium text-base text-foreground">Add project</h2>
+      <h2 className="text-foreground text-base font-medium">Add project</h2>
 
       <div className="flex flex-col gap-1">
         <Label htmlFor={nameId} className="text-muted-foreground text-xs">
@@ -194,7 +194,7 @@ export function CreateProjectForm({ defaultMakeDefault = true, onCreated }: Prop
         </div>
       ) : null}
 
-      <div className="inline-flex items-center gap-2 text-foreground text-sm">
+      <div className="text-foreground inline-flex items-center gap-2 text-sm">
         <Switch id={makeDefaultId} checked={makeDefault} onCheckedChange={setMakeDefault} />
         <Label htmlFor={makeDefaultId}>Set as my default project</Label>
       </div>

@@ -54,8 +54,8 @@ export function AccountMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         className={cn(
-          "inline-flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-card font-semibold text-foreground text-xs leading-none",
-          "hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "border-border bg-card text-foreground inline-flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full border text-xs leading-none font-semibold",
+          "hover:bg-muted focus-visible:ring-ring focus:outline-none focus-visible:ring-2",
         )}
         title={userLabel}
       >
@@ -74,10 +74,10 @@ export function AccountMenu({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" sideOffset={8} className="w-56">
         <DropdownMenuLabel className="flex flex-col gap-0.5">
-          <span className="text-muted-foreground/70 text-xs uppercase tracking-wide">
+          <span className="text-muted-foreground/70 text-xs tracking-wide uppercase">
             Signed in as
           </span>
-          <span className="truncate text-foreground text-sm">{userLabel}</span>
+          <span className="text-foreground truncate text-sm">{userLabel}</span>
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>

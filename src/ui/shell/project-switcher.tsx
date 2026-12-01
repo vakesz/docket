@@ -66,8 +66,8 @@ export function ProjectSwitcher({
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         className={cn(
-          "inline-flex max-w-56 items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-foreground text-xs",
-          "hover:bg-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+          "border-border bg-card text-foreground inline-flex max-w-56 items-center gap-1.5 rounded-full border px-3 py-1 text-xs",
+          "hover:bg-muted focus-visible:ring-ring focus:outline-none focus-visible:ring-2",
         )}
         aria-label="Switch project"
       >
@@ -81,9 +81,9 @@ export function ProjectSwitcher({
             </span>
           </>
         ) : (
-          <span className="truncate text-muted-foreground">Pick a project</span>
+          <span className="text-muted-foreground truncate">Pick a project</span>
         )}
-        <ChevronDown aria-hidden="true" className="h-3 w-3 shrink-0 text-muted-foreground" />
+        <ChevronDown aria-hidden="true" className="text-muted-foreground h-3 w-3 shrink-0" />
       </PopoverTrigger>
       <PopoverContent
         align="end"

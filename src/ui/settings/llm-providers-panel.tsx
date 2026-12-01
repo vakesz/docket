@@ -100,11 +100,11 @@ function Section({
   return (
     <section className="flex flex-col gap-3">
       <header className="flex flex-col gap-1">
-        <h2 className="font-medium text-base text-foreground">{title}</h2>
+        <h2 className="text-foreground text-base font-medium">{title}</h2>
         <p className="text-muted-foreground text-xs">{description}</p>
       </header>
       {rows.length === 0 ? (
-        <p className="rounded-2xl border border-border border-dashed bg-card p-6 text-center text-muted-foreground text-sm">
+        <p className="border-border bg-card text-muted-foreground rounded-2xl border border-dashed p-6 text-center text-sm">
           None configured yet.
         </p>
       ) : (
@@ -112,7 +112,7 @@ function Section({
           {rows.map((row) => (
             <li
               key={row.id}
-              className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-4 shadow-sm"
+              className="border-border bg-card flex flex-col gap-2 rounded-2xl border p-4 shadow-sm"
             >
               {editingId === row.id ? (
                 <LlmProviderForm
@@ -133,8 +133,8 @@ function Section({
                 <div className="flex items-baseline justify-between gap-3">
                   <div className="flex flex-col gap-1">
                     <div className="flex items-baseline gap-2">
-                      <span className="font-medium text-foreground">{row.label}</span>
-                      <span className="text-muted-foreground text-xs uppercase tracking-wide">
+                      <span className="text-foreground font-medium">{row.label}</span>
+                      <span className="text-muted-foreground text-xs tracking-wide uppercase">
                         {row.kind}
                       </span>
                       {!row.enabled ? <Badge variant="outline">disabled</Badge> : null}

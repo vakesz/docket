@@ -62,7 +62,7 @@ export function CloseDuplicateDialog({
 
         <div className="flex min-w-0 flex-col gap-3">
           <div className="relative">
-            <Search className="absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            <Search className="text-muted-foreground absolute top-1/2 left-2 h-3.5 w-3.5 -translate-y-1/2" />
             <Input
               autoFocus
               value={query}
@@ -92,7 +92,7 @@ export function CloseDuplicateDialog({
                           onOpenChange(false);
                           setQuery("");
                         }}
-                        className="flex w-full min-w-0 flex-col gap-0.5 rounded border border-border px-3 py-2 text-left hover:bg-muted"
+                        className="border-border hover:bg-muted flex w-full min-w-0 flex-col gap-0.5 rounded border px-3 py-2 text-left"
                       >
                         <span className="flex min-w-0 items-center gap-2">
                           <span className="truncate font-medium">{row.title}</span>
@@ -100,7 +100,7 @@ export function CloseDuplicateDialog({
                             {formatState(row.state)}
                           </Badge>
                         </span>
-                        <span className="truncate font-mono text-[11px] text-muted-foreground">
+                        <span className="text-muted-foreground truncate font-mono text-[11px]">
                           {row.itemNumber}
                         </span>
                       </button>

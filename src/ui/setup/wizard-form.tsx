@@ -297,13 +297,13 @@ export function SetupWizardForm({
         <WizardStepper steps={steps} activeIndex={activeIndex} />
       </div>
 
-      <div className="justify-center-safe mx-auto flex w-full max-w-2xl flex-1 items-center py-8">
+      <div className="mx-auto flex w-full max-w-2xl flex-1 items-center justify-center-safe py-8">
         {!started ? (
           <WizardWelcome onStart={() => setStarted(true)} />
         ) : page === "oauth" ? (
           <section className="flex w-full flex-col gap-4">
             <header className="flex flex-col gap-1">
-              <h2 className="font-medium text-base text-foreground">Sign-in providers</h2>
+              <h2 className="text-foreground text-base font-medium">Sign-in providers</h2>
               <p className="text-muted-foreground text-xs">
                 Pick at least one. You can add more later in{" "}
                 <code className="font-mono">/settings</code>.
@@ -354,7 +354,7 @@ export function SetupWizardForm({
           <section className="flex w-full flex-col gap-4">
             <header className="flex items-baseline justify-between gap-3">
               <div className="flex flex-col gap-1">
-                <h2 className="font-medium text-base text-foreground">LLM providers (optional)</h2>
+                <h2 className="text-foreground text-base font-medium">LLM providers (optional)</h2>
                 <p className="text-muted-foreground text-xs">
                   Powers the agent (chat) and the prompt-injection / topic-scope classifier
                   (guardrail). Skip any role for now and add later in{" "}
@@ -415,7 +415,7 @@ export function SetupWizardForm({
         ) : (
           <section className="flex w-full flex-col gap-6">
             <header className="flex flex-col gap-1">
-              <h2 className="font-medium text-base text-foreground">
+              <h2 className="text-foreground text-base font-medium">
                 {submitDone ? "Setup complete" : "Review and confirm"}
               </h2>
               <p className="text-muted-foreground text-xs">
@@ -492,8 +492,8 @@ export function SetupWizardForm({
 
 function SummaryRow({ title, value }: { title: string; value: string }) {
   return (
-    <div className="flex items-baseline justify-between gap-4 border-border border-t pt-3 first:border-t-0 first:pt-0">
-      <dt className="font-medium text-muted-foreground text-xs uppercase tracking-wide">{title}</dt>
+    <div className="border-border flex items-baseline justify-between gap-4 border-t pt-3 first:border-t-0 first:pt-0">
+      <dt className="text-muted-foreground text-xs font-medium tracking-wide uppercase">{title}</dt>
       <dd className="text-foreground text-sm">{value}</dd>
     </div>
   );

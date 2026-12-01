@@ -68,7 +68,7 @@ export function ProjectItemsPanel({ projectSlug }: { projectSlug: string }) {
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">
+          <h3 className="text-foreground text-sm font-medium">
             Staleness threshold (project default)
           </h3>
           <p className="text-muted-foreground text-xs">
@@ -79,12 +79,12 @@ export function ProjectItemsPanel({ projectSlug }: { projectSlug: string }) {
         </header>
 
         <div className="flex flex-col gap-1">
-          <Label className="font-medium text-foreground text-sm">Show staleness indicator</Label>
+          <Label className="text-foreground text-sm font-medium">Show staleness indicator</Label>
           <p className="text-muted-foreground text-xs">
             When off, the freshness tint and detail-page age badge are hidden for everyone viewing
             this project (members with their own override still see their value).
           </p>
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={indicatorId}
               checked={indicatorOn}
@@ -97,7 +97,7 @@ export function ProjectItemsPanel({ projectSlug }: { projectSlug: string }) {
 
         {indicatorOn ? (
           <div className="flex flex-col gap-1">
-            <Label htmlFor={thresholdId} className="font-medium text-foreground text-sm">
+            <Label htmlFor={thresholdId} className="text-foreground text-sm font-medium">
               Threshold (days)
             </Label>
             <p className="text-muted-foreground text-xs">
@@ -117,9 +117,9 @@ export function ProjectItemsPanel({ projectSlug }: { projectSlug: string }) {
         ) : null}
       </section>
 
-      <section className="flex flex-col gap-3 border-border border-t pt-6">
+      <section className="border-border flex flex-col gap-3 border-t pt-6">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Sync interval (minutes)</h3>
+          <h3 className="text-foreground text-sm font-medium">Sync interval (minutes)</h3>
           <p className="text-muted-foreground text-xs">
             How often the server runs an incremental sync for this project. 0 disables the scheduler
             — the manual &ldquo;Sync now&rdquo; button still works. Maximum 60 (one hour); ≥ 2

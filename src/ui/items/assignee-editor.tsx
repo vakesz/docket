@@ -128,7 +128,7 @@ export function AssigneeEditor({
             type="button"
             disabled={busy}
             aria-label="Edit assignee"
-            className="inline-flex size-4 items-center justify-center rounded text-muted-foreground/70 hover:bg-muted hover:text-foreground disabled:opacity-50"
+            className="text-muted-foreground/70 hover:bg-muted hover:text-foreground inline-flex size-4 items-center justify-center rounded disabled:opacity-50"
           >
             <Pencil aria-hidden="true" className="size-2.5" />
           </button>
@@ -167,9 +167,9 @@ export function AssigneeEditor({
                 type="button"
                 disabled={busy}
                 onClick={() => commit(me)}
-                className="flex items-center gap-1 rounded px-1.5 py-1 text-left text-xs hover:bg-muted disabled:opacity-50"
+                className="hover:bg-muted flex items-center gap-1 rounded px-1.5 py-1 text-left text-xs disabled:opacity-50"
               >
-                <Check className="size-3 text-primary" />
+                <Check className="text-primary size-3" />
                 <span>
                   Assign to me <span className="text-muted-foreground">({me})</span>
                 </span>
@@ -180,18 +180,18 @@ export function AssigneeEditor({
                 type="button"
                 disabled={busy}
                 onClick={() => commit(null)}
-                className="flex items-center gap-1 rounded px-1.5 py-1 text-left text-xs hover:bg-muted disabled:opacity-50"
+                className="hover:bg-muted flex items-center gap-1 rounded px-1.5 py-1 text-left text-xs disabled:opacity-50"
               >
-                <X className="size-3 text-destructive" />
+                <X className="text-destructive size-3" />
                 <span>Unassign</span>
               </button>
             ) : null}
           </div>
-          <div className="max-h-48 overflow-auto border-border border-t pt-1">
+          <div className="border-border max-h-48 overflow-auto border-t pt-1">
             {assigneesQuery.isPending ? (
-              <p className="px-1 py-1 text-muted-foreground text-xs">Loading…</p>
+              <p className="text-muted-foreground px-1 py-1 text-xs">Loading…</p>
             ) : suggestions.length === 0 && !canSubmit ? (
-              <p className="px-1 py-1 text-muted-foreground text-xs">
+              <p className="text-muted-foreground px-1 py-1 text-xs">
                 {trimmed.length === 0 ? "No active assignees in this project yet." : "No matches."}
               </p>
             ) : (
@@ -202,7 +202,7 @@ export function AssigneeEditor({
                       type="button"
                       disabled={busy}
                       onClick={() => commit(a)}
-                      className="w-full truncate rounded px-1.5 py-1 text-left text-xs hover:bg-muted disabled:opacity-50"
+                      className="hover:bg-muted w-full truncate rounded px-1.5 py-1 text-left text-xs disabled:opacity-50"
                     >
                       {a}
                     </button>
@@ -214,7 +214,7 @@ export function AssigneeEditor({
                       type="button"
                       disabled={busy}
                       onClick={() => commit(trimmed)}
-                      className="w-full truncate rounded px-1.5 py-1 text-left text-xs hover:bg-muted disabled:opacity-50"
+                      className="hover:bg-muted w-full truncate rounded px-1.5 py-1 text-left text-xs disabled:opacity-50"
                     >
                       <span className="text-muted-foreground">Assign </span>
                       <span>"{trimmed}"</span>
@@ -224,7 +224,7 @@ export function AssigneeEditor({
               </ul>
             )}
           </div>
-          <div className="flex items-center justify-end gap-1 border-border border-t pt-1">
+          <div className="border-border flex items-center justify-end gap-1 border-t pt-1">
             <Button
               type="button"
               size="xs"
@@ -235,7 +235,7 @@ export function AssigneeEditor({
               Close
             </Button>
           </div>
-          {error ? <p className="px-1 text-[10px] text-destructive">{error}</p> : null}
+          {error ? <p className="text-destructive px-1 text-[10px]">{error}</p> : null}
         </PopoverContent>
       </Popover>
     </span>

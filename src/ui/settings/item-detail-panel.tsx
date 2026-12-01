@@ -36,7 +36,7 @@ export function ItemDetailPanel() {
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3">
         <header className="flex flex-col gap-1">
-          <h3 className="font-medium text-foreground text-sm">Reactions</h3>
+          <h3 className="text-foreground text-sm font-medium">Reactions</h3>
           <p className="text-muted-foreground text-xs">
             Hide reaction pickers and existing chips on the detail page. Sync still pulls reactions;
             flip these off when you don't care to see or post them.
@@ -44,13 +44,13 @@ export function ItemDetailPanel() {
         </header>
 
         <div className="flex flex-col gap-1">
-          <Label className="font-medium text-foreground text-sm">
+          <Label className="text-foreground text-sm font-medium">
             Show reactions on item header
           </Label>
           <p className="text-muted-foreground text-xs">
             Controls the reactions strip below the item title. Comment reactions are unaffected.
           </p>
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={headerId}
               checked={headerOn}
@@ -62,11 +62,11 @@ export function ItemDetailPanel() {
         </div>
 
         <div className="flex flex-col gap-1">
-          <Label className="font-medium text-foreground text-sm">Show reactions in comments</Label>
+          <Label className="text-foreground text-sm font-medium">Show reactions in comments</Label>
           <p className="text-muted-foreground text-xs">
             Controls the reactions strip below each comment. Header reactions are unaffected.
           </p>
-          <div className="flex items-center gap-2 text-foreground text-sm">
+          <div className="text-foreground flex items-center gap-2 text-sm">
             <Switch
               id={commentsId}
               checked={commentsOn}

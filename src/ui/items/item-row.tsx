@@ -60,7 +60,7 @@ export function ItemRow({
       // anchor jumps don't shift content.
       style={{ contentVisibility: "auto", containIntrinsicSize: "auto 78px" }}
       className={cn(
-        "flex w-full flex-col gap-1 border-border border-b px-3 py-2 text-left transition-colors",
+        "border-border flex w-full flex-col gap-1 border-b px-3 py-2 text-left transition-colors",
         "hover:bg-muted",
         selected && "bg-muted",
         tone === "warning" && "bg-primary/10 hover:bg-primary/15",
@@ -68,23 +68,23 @@ export function ItemRow({
       )}
     >
       <div className="flex items-center gap-2 text-xs">
-        <span className="text-muted-foreground/70 text-xs uppercase tracking-wide">
+        <span className="text-muted-foreground/70 text-xs tracking-wide uppercase">
           {formatKind(item.kind)}
         </span>
         <StatePill state={item.state} />
         {pinned && (
-          <span className="font-mono text-[10px] text-primary" title="Pinned">
+          <span className="text-primary font-mono text-[10px]" title="Pinned">
             ●
           </span>
         )}
-        <span className="ml-auto flex items-center gap-2 font-mono text-[10px] text-muted-foreground/70">
+        <span className="text-muted-foreground/70 ml-auto flex items-center gap-2 font-mono text-[10px]">
           <FreshnessStamp updatedAt={item.updatedAt} thresholdDays={staleThresholdDays} />
           <span>#{item.itemNumber}</span>
         </span>
       </div>
-      <div className="line-clamp-2 text-foreground text-sm">{item.title}</div>
+      <div className="text-foreground line-clamp-2 text-sm">{item.title}</div>
       {hasMeta && (
-        <div className="flex flex-wrap items-center gap-1.5 font-mono text-[10px] text-muted-foreground/70">
+        <div className="text-muted-foreground/70 flex flex-wrap items-center gap-1.5 font-mono text-[10px]">
           {item.assignee && <span className="truncate">{item.assignee}</span>}
           {item.assignee && tags.length > 0 && (
             <span aria-hidden className="text-muted-foreground/70">
@@ -95,7 +95,7 @@ export function ItemRow({
             <span
               key={t}
               title={t}
-              className="rounded bg-muted px-1.5 py-0.5 text-muted-foreground"
+              className="bg-muted text-muted-foreground rounded px-1.5 py-0.5"
             >
               {displayTag(t)}
             </span>
@@ -120,17 +120,17 @@ export function PinnedRow({
     <Link
       href={`/projects/${projectSlug}/items/${item.itemNumber}`}
       className={cn(
-        "flex items-center gap-2 border-border border-b px-3 py-1.5 text-xs transition-colors",
+        "border-border flex items-center gap-2 border-b px-3 py-1.5 text-xs transition-colors",
         "hover:bg-muted",
         selected && "bg-muted",
       )}
     >
-      <span className="text-muted-foreground/70 text-xs uppercase tracking-wide">
+      <span className="text-muted-foreground/70 text-xs tracking-wide uppercase">
         {formatKind(item.kind)}
       </span>
       <StatePill state={item.state} />
-      <span className="flex-1 truncate text-foreground">{item.title}</span>
-      <span className="font-mono text-[10px] text-muted-foreground/70">#{item.itemNumber}</span>
+      <span className="text-foreground flex-1 truncate">{item.title}</span>
+      <span className="text-muted-foreground/70 font-mono text-[10px]">#{item.itemNumber}</span>
     </Link>
   );
 }

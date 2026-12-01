@@ -53,15 +53,15 @@ export function SyncButton({
   const buttonClass =
     variant === "topbar"
       ? cn(
-          "shrink-0 cursor-pointer text-muted-foreground transition-colors",
-          "hover:text-foreground focus:outline-none focus:ring-1 focus:ring-ring",
-          "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:text-muted-foreground",
+          "text-muted-foreground shrink-0 cursor-pointer transition-colors",
+          "hover:text-foreground focus:ring-ring focus:ring-1 focus:outline-none",
+          "disabled:hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50",
         )
       : cn(
-          "inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors",
+          "text-muted-foreground inline-flex h-5 w-5 cursor-pointer items-center justify-center rounded-md border border-transparent transition-colors",
           "hover:border-border hover:bg-muted hover:text-foreground",
-          "disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-transparent disabled:hover:bg-transparent disabled:hover:text-muted-foreground",
-          "focus:outline-none focus:ring-1 focus:ring-ring",
+          "disabled:hover:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-transparent disabled:hover:bg-transparent",
+          "focus:ring-ring focus:ring-1 focus:outline-none",
         );
 
   const button = (

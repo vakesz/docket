@@ -130,9 +130,9 @@ export function McpServerEditor({
     );
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-border bg-muted/40 p-4">
+    <div className="border-border bg-muted/40 flex flex-col gap-3 rounded-2xl border p-4">
       <div className="flex items-center justify-between">
-        <span className="font-medium text-foreground text-sm">Configure {row.name}</span>
+        <span className="text-foreground text-sm font-medium">Configure {row.name}</span>
         <button
           type="button"
           className="text-muted-foreground text-xs underline"
@@ -201,7 +201,7 @@ export function McpServerEditor({
                 href={template.docsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="self-center text-muted-foreground text-xs underline"
+                className="text-muted-foreground self-center text-xs underline"
               >
                 Docs
               </a>
@@ -270,7 +270,7 @@ function StructuredFields({
             placeholder={field.placeholder}
             autoComplete="off"
           />
-          <span className="text-[11px] text-muted-foreground">{field.helpText}</span>
+          <span className="text-muted-foreground text-[11px]">{field.helpText}</span>
         </Label>
       ))}
     </div>

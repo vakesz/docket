@@ -22,7 +22,7 @@ export function WizardStepper({
     <ol className="relative flex w-full items-start">
       <span
         aria-hidden
-        className="pointer-events-none absolute top-1.5 h-px -translate-y-1/2 bg-border"
+        className="bg-border pointer-events-none absolute top-1.5 h-px -translate-y-1/2"
         style={{ left: inset, right: inset }}
       />
       {steps.map((step, i) => {
@@ -35,8 +35,8 @@ export function WizardStepper({
                 state === "done"
                   ? "bg-foreground"
                   : state === "active"
-                    ? "bg-foreground ring-2 ring-foreground ring-offset-2 ring-offset-background"
-                    : "border border-border bg-background"
+                    ? "bg-foreground ring-foreground ring-offset-background ring-2 ring-offset-2"
+                    : "border-border bg-background border"
               }`}
             />
             <span

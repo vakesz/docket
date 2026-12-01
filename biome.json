@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.4.13/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -28,20 +28,26 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "style": {
         "useImportType": "error",
         "useExportType": "error",
         "useNodejsImportProtocol": "error",
         "noNonNullAssertion": "error",
-        "useConsistentArrayType": { "level": "error", "options": { "syntax": "shorthand" } },
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": { "syntax": "shorthand" }
+        },
         "useShorthandAssign": "error",
         "noYodaExpression": "error",
         "useCollapsedElseIf": "error",
         "noUselessElse": "error"
       },
       "suspicious": {
-        "noConsole": { "level": "error", "options": { "allow": ["warn", "error"] } },
+        "noConsole": {
+          "level": "error",
+          "options": { "allow": ["warn", "error"] }
+        },
         "noEmptyBlockStatements": "error"
       },
       "complexity": {
@@ -52,12 +58,8 @@
         "noReExportAll": "error"
       },
       "nursery": {
-        "useSortedClasses": {
-          "level": "error",
-          "options": {
-            "attributes": ["className", "class"],
-            "functions": ["cn", "clsx", "cva", "tw"]
-          }
+        "useTailwindSortedClasses": {
+          "level": "error"
         }
       }
     }
@@ -125,5 +127,10 @@
         "organizeImports": "on"
       }
     }
+  },
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["cn", "clsx", "tw"],
+    "variantFunctions": ["cva"]
   }
 }

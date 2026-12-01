@@ -21,12 +21,12 @@ export function LogoLink({ currentProjectSlug }: { currentProjectSlug: string | 
   return (
     <Link
       href={href}
-      className="flex shrink-0 items-center gap-2 text-foreground hover:text-primary"
+      className="text-foreground hover:text-primary flex shrink-0 items-center gap-2"
       aria-label="Docket"
     >
       <DocketLogo size={20} className="shrink-0" />
-      <span className="font-semibold text-[13px] uppercase tracking-[0.18em]">DOCKET</span>
-      <span className="ml-1 hidden font-light text-[12px] text-muted-foreground italic tracking-wide sm:inline">
+      <span className="text-[13px] font-semibold tracking-[0.18em] uppercase">DOCKET</span>
+      <span className="text-muted-foreground ml-1 hidden text-[12px] font-light tracking-wide italic sm:inline">
         build something cool together
       </span>
     </Link>

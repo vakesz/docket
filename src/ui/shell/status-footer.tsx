@@ -83,13 +83,13 @@ export function StatusFooter({
   }, []);
 
   return (
-    <footer className="flex flex-wrap items-center gap-x-3 gap-y-1 border-border border-t bg-card px-3 py-1.5 text-[11px] text-muted-foreground">
+    <footer className="border-border bg-card text-muted-foreground flex flex-wrap items-center gap-x-3 gap-y-1 border-t px-3 py-1.5 text-[11px]">
       <span className="flex items-center gap-1.5">
         <span
           className={cn("h-1.5 w-1.5 rounded-full", online ? "bg-primary" : "bg-destructive")}
           aria-hidden="true"
         />
-        <span className="uppercase tracking-wide">{online ? "online" : "offline"}</span>
+        <span className="tracking-wide uppercase">{online ? "online" : "offline"}</span>
       </span>
       {projectSlug ? (
         <>
@@ -112,7 +112,7 @@ export function StatusFooter({
       {readOnly ? (
         <>
           <span className="text-muted-foreground/70">·</span>
-          <span className="rounded-full border border-destructive/40 bg-destructive/10 px-1.5 py-0.5 font-semibold text-[10px] text-destructive uppercase tracking-wide">
+          <span className="border-destructive/40 bg-destructive/10 text-destructive rounded-full border px-1.5 py-0.5 text-[10px] font-semibold tracking-wide uppercase">
             Read-only
           </span>
         </>
@@ -178,8 +178,8 @@ function PendingProposalsButton({
         aria-haspopup="dialog"
         aria-label={`Review next of ${count} pending proposal${count === 1 ? "" : "s"}`}
         className={cn(
-          "cursor-pointer rounded px-1 text-primary hover:bg-muted",
-          "focus:outline-none focus:ring-1 focus:ring-ring",
+          "text-primary hover:bg-muted cursor-pointer rounded px-1",
+          "focus:ring-ring focus:ring-1 focus:outline-none",
         )}
       >
         {count} pending

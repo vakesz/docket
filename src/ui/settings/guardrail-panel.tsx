@@ -133,11 +133,11 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
           <AlertTitle>No guardrail model configured</AlertTitle>
           <AlertDescription>
             Chat guardrails need a dedicated LLM provider (role:{" "}
-            <code className="rounded bg-card px-1 py-0.5 font-mono text-foreground">guardrail</code>
+            <code className="bg-card text-foreground rounded px-1 py-0.5 font-mono">guardrail</code>
             ) before they can be enabled.{" "}
             <Link
               href="/settings?section=llm-providers"
-              className="underline underline-offset-2 hover:text-foreground"
+              className="hover:text-foreground underline underline-offset-2"
             >
               Add one in Deployment &rarr; LLM providers
             </Link>
@@ -147,7 +147,7 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
       ) : null}
 
       <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-center gap-2 text-sm">
           <Switch
             id={enabledId}
             checked={hasGuardrailProvider && enabled}
@@ -163,15 +163,15 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
             <>
               {" "}
               (currently{" "}
-              <span className="font-medium text-foreground">{defaultGuardrailProvider.label}</span>)
+              <span className="text-foreground font-medium">{defaultGuardrailProvider.label}</span>)
             </>
           ) : null}{" "}
           — never an external endpoint.
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 border-border border-t pt-6">
-        <Label htmlFor={kindId} className="font-medium text-foreground text-sm">
+      <div className="border-border flex flex-col gap-2 border-t pt-6">
+        <Label htmlFor={kindId} className="text-foreground text-sm font-medium">
           Strategy
         </Label>
         <p className="text-muted-foreground text-xs">
@@ -196,15 +196,15 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
             ))}
           </SelectContent>
         </Select>
-        <p className="text-[11px] text-muted-foreground/70">
+        <p className="text-muted-foreground/70 text-[11px]">
           {KIND_OPTIONS.find((opt) => opt.value === kind)?.hint}
         </p>
       </div>
 
-      <div className="flex flex-col gap-3 border-border border-t pt-6">
-        <h3 className="font-medium text-foreground text-sm">Behavior</h3>
+      <div className="border-border flex flex-col gap-3 border-t pt-6">
+        <h3 className="text-foreground text-sm font-medium">Behavior</h3>
 
-        <div className="flex items-start gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-start gap-2 text-sm">
           <Switch
             id={injectionId}
             checked={blockOnInjection}
@@ -220,7 +220,7 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
           </div>
         </div>
 
-        <div className="flex items-start gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-start gap-2 text-sm">
           <Switch
             id={offTopicId}
             checked={blockOffTopic}
@@ -237,14 +237,14 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
         </div>
       </div>
 
-      <div className="flex flex-col gap-3 border-border border-t pt-6">
-        <h3 className="font-medium text-foreground text-sm">LLM-judge round-trips</h3>
+      <div className="border-border flex flex-col gap-3 border-t pt-6">
+        <h3 className="text-foreground text-sm font-medium">LLM-judge round-trips</h3>
         <p className="text-muted-foreground text-xs">
           These add a one-token classifier call on the guardrail model. They only run when the
           strategy is <em>composite</em> or <em>llm-judge</em>; pattern-only and off ignore them.
         </p>
 
-        <div className="flex items-start gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-start gap-2 text-sm">
           <Switch
             id={scopeId}
             checked={scopeCheckEnabled}
@@ -260,7 +260,7 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
           </div>
         </div>
 
-        <div className="flex items-start gap-2 text-foreground text-sm">
+        <div className="text-foreground flex items-start gap-2 text-sm">
           <Switch
             id={outputId}
             checked={outputCheckEnabled}
@@ -278,7 +278,7 @@ export function GuardrailPanel({ projectSlug }: { projectSlug: string }) {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 border-border border-t pt-6">
+      <div className="border-border flex items-center gap-3 border-t pt-6">
         <Button type="submit" disabled={save.isPending || !hasGuardrailProvider}>
           {save.isPending ? "Saving…" : "Save guardrail settings"}
         </Button>

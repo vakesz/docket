@@ -60,7 +60,7 @@ export function MembersPanel({ projectSlug }: Props) {
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-2">
-        <h3 className="font-medium text-foreground text-sm">Add member</h3>
+        <h3 className="text-foreground text-sm font-medium">Add member</h3>
         <p className="text-muted-foreground text-xs">
           Invite by email. The user must have signed in at least once. Roles:{" "}
           <span className="font-mono">viewer</span> can read,{" "}
@@ -114,8 +114,8 @@ export function MembersPanel({ projectSlug }: Props) {
         ) : null}
       </section>
 
-      <section className="flex flex-col gap-2 border-border border-t pt-4 first:border-t-0 first:pt-0">
-        <h3 className="font-medium text-foreground text-sm">Members</h3>
+      <section className="border-border flex flex-col gap-2 border-t pt-4 first:border-t-0 first:pt-0">
+        <h3 className="text-foreground text-sm font-medium">Members</h3>
         {list.isPending ? (
           <p className="text-muted-foreground/70 text-xs">Loading…</p>
         ) : list.error ? (
@@ -123,7 +123,7 @@ export function MembersPanel({ projectSlug }: Props) {
             <AlertDescription>{list.error.message}</AlertDescription>
           </Alert>
         ) : list.data ? (
-          <ul className="flex flex-col divide-y divide-border rounded-2xl border border-border bg-card">
+          <ul className="divide-border border-border bg-card flex flex-col divide-y rounded-2xl border">
             <MemberRow
               name={list.data.owner.name ?? ""}
               email={list.data.owner.email ?? ""}
@@ -131,7 +131,7 @@ export function MembersPanel({ projectSlug }: Props) {
               roleBadge="owner"
             />
             {list.data.members.length === 0 ? (
-              <li className="px-4 py-3 text-muted-foreground/70 text-xs">
+              <li className="text-muted-foreground/70 px-4 py-3 text-xs">
                 No additional members. Invite a teammate above.
               </li>
             ) : (
@@ -184,7 +184,7 @@ export function MembersPanel({ projectSlug }: Props) {
                         </Button>
                       </div>
                     ) : (
-                      <Badge variant="outline" className="uppercase tracking-wide">
+                      <Badge variant="outline" className="tracking-wide uppercase">
                         {m.role}
                       </Badge>
                     )
@@ -227,15 +227,15 @@ function MemberRow({
       <div className="flex min-w-0 items-center gap-3">
         <Avatar name={name || email} image={image} />
         <div className="min-w-0">
-          <div className="truncate text-foreground text-sm">{name || email || "—"}</div>
+          <div className="text-foreground truncate text-sm">{name || email || "—"}</div>
           {name && email ? (
-            <div className="truncate text-muted-foreground text-xs">{email}</div>
+            <div className="text-muted-foreground truncate text-xs">{email}</div>
           ) : null}
         </div>
       </div>
       <div className="flex items-center gap-3">
         {controls ?? (
-          <Badge variant="outline" className="uppercase tracking-wide">
+          <Badge variant="outline" className="tracking-wide uppercase">
             {roleBadge}
           </Badge>
         )}
@@ -251,7 +251,7 @@ function Avatar({ name, image }: { name: string; image: string | null }) {
     return (
       <div
         aria-hidden="true"
-        className="h-8 w-8 shrink-0 rounded-full border border-border bg-center bg-cover bg-muted"
+        className="border-border bg-muted h-8 w-8 shrink-0 rounded-full border bg-cover bg-center"
         style={{ backgroundImage: `url(${JSON.stringify(image)})` }}
       />
     );
@@ -263,7 +263,7 @@ function Avatar({ name, image }: { name: string; image: string | null }) {
     .map((s) => s[0]?.toUpperCase())
     .join("");
   return (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-muted font-mono text-[11px] text-muted-foreground">
+    <div className="border-border bg-muted text-muted-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-mono text-[11px]">
       {initials || "?"}
     </div>
   );

@@ -16,13 +16,13 @@ arch tests under `src/__arch__/` exist to catch.
 
 Two integration shapes, both real, easy to confuse:
 
-| You want… | Use a |
-| --- | --- |
-| Native CRUD (transition, patch description, create item) on the canonical model, with proposal-first writes and a Postgres cache. | **Provider** (this guide). |
-| Read-only adjunct that the agent calls as a tool — search, fetch, etc. — without participating in the cache or proposal flow. | **MCP server** (configured per project; see `src/agent/mcp/` and the `mcpServerConfig` table). |
+| You want…                                                                                                                         | Use a                                                                                          |
+| --------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| Native CRUD (transition, patch description, create item) on the canonical model, with proposal-first writes and a Postgres cache. | **Provider** (this guide).                                                                     |
+| Read-only adjunct that the agent calls as a tool — search, fetch, etc. — without participating in the cache or proposal flow.     | **MCP server** (configured per project; see `src/agent/mcp/` and the `mcpServerConfig` table). |
 
 If your data isn't a work item (incident timelines, runbooks, dashboards),
-you almost always want MCP. If it *is* a work item but you only need
+you almost always want MCP. If it _is_ a work item but you only need
 read-only access, MCP is still a reasonable choice. Pick a provider when
 you genuinely need write support and want the items folded into the unified
 backlog.
@@ -49,13 +49,13 @@ Third-party providers don't have to follow this layout — only the
 split exists so each file has one job; copying it is the path of least
 resistance.
 
-| File | Job |
-| --- | --- |
-| `provider.ts` | Class implementing `WorkItemProvider` (`src/core/provider.ts`). Canonical types in, canonical types out. Provider-native fields live in `Item.providerRaw` only. |
-| `spec.ts` | Static `ProviderSpec`: type id, display name, factory, setup fields, scope axes, label template, supported kinds. |
-| `auth.ts` | NextAuth provider builder. Imported by `src/server/providers/auth-build.ts` to translate an `OauthProviderConfig` row into a `Provider`. |
-| `state-map.ts` | Two pure functions: `toCanonical(nativeState) -> ItemState` and `toNative(intent: TransitionIntent) -> string`. |
-| `state-map.test.ts` | Round-trip + native-string coverage. Failing here is the cheapest way to catch state-map typos. |
+| File                | Job                                                                                                                                                              |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `provider.ts`       | Class implementing `WorkItemProvider` (`src/core/provider.ts`). Canonical types in, canonical types out. Provider-native fields live in `Item.providerRaw` only. |
+| `spec.ts`           | Static `ProviderSpec`: type id, display name, factory, setup fields, scope axes, label template, supported kinds.                                                |
+| `auth.ts`           | NextAuth provider builder. Imported by `src/server/providers/auth-build.ts` to translate an `OauthProviderConfig` row into a `Provider`.                         |
+| `state-map.ts`      | Two pure functions: `toCanonical(nativeState) -> ItemState` and `toNative(intent: TransitionIntent) -> string`.                                                  |
+| `state-map.test.ts` | Round-trip + native-string coverage. Failing here is the cheapest way to catch state-map typos.                                                                  |
 
 ---
 
@@ -83,7 +83,10 @@ export interface WorkItemProvider {
   transition(id: string, intent: TransitionIntent): Promise<Item>;
   patchDescription(id: string, newDescription: string): Promise<Item>;
   uploadAttachment(
-    id: string, filename: string, content: Uint8Array, contentType: string,
+    id: string,
+    filename: string,
+    content: Uint8Array,
+    contentType: string,
   ): Promise<string>;
   addComment(id: string, body: string): Promise<Comment>;
   createItem(kind: ItemKind, fields: CreateFields): Promise<Item>;
@@ -136,12 +139,16 @@ your `axisMatcher` will read (see §6). Never expose them to surfaces directly.
 Canonical states live in `src/core/types.ts`:
 
 ```ts
-export type ItemState =
-  | "new" | "active" | "blocked" | "needs_info" | "resolved" | "closed";
+export type ItemState = "new" | "active" | "blocked" | "needs_info" | "resolved" | "closed";
 
 export type TransitionIntent =
-  | "start_work" | "pause" | "block" | "needs_info"
-  | "close_done" | "close_wontfix" | "reopen";
+  | "start_work"
+  | "pause"
+  | "block"
+  | "needs_info"
+  | "close_done"
+  | "close_wontfix"
+  | "reopen";
 ```
 
 `state-map.ts` exports two pure functions — one per direction:
@@ -178,56 +185,61 @@ const labelTemplate: LabelTemplate = (config) => {
 };
 
 export const acmeSpec = {
-  typeId: "acme",                   // wire id; matches OauthProviderConfig.kind + Project.providerKind
+  typeId: "acme", // wire id; matches OauthProviderConfig.kind + Project.providerKind
   displayName: "ACME Tracker",
   factory: (config, displayName) => new AcmeProvider(config),
-  requiresCli: [],                  // CLI binaries the bootstrap probes (rare; usually empty)
+  requiresCli: [], // CLI binaries the bootstrap probes (rare; usually empty)
   setupFields: [
     {
       key: "tenant",
       label: "ACME tenant",
-      kind: "url",                  // "string" | "url" | "secret"
+      kind: "url", // "string" | "url" | "secret"
       required: true,
       placeholder: "https://acme.example.com",
       help: "Tenant URL.",
     },
   ],
-  normalizeConfig: (raw) => {       // null when no normalization is needed
+  normalizeConfig: (raw) => {
+    // null when no normalization is needed
     const tenant = typeof raw.tenant === "string" ? raw.tenant.trim() : "";
     if (!tenant) throw new Error("ACME: 'tenant' is required");
     return { tenant };
   },
-  labelTemplate,                    // null when bare type id is enough
-  grouping: "by_state_bucket",      // or "by_kind" — drives backlog grouping in the UI
+  labelTemplate, // null when bare type id is enough
+  grouping: "by_state_bucket", // or "by_kind" — drives backlog grouping in the UI
   scopeAxes: [
     { key: "squad", label: "Squad", discoveryStage: "squads" },
-    { key: "component", label: "Component", discoveryStage: null },  // null → free-form
+    { key: "component", label: "Component", discoveryStage: null }, // null → free-form
   ],
-  axisMatcher: acmeAxisMatcher,     // required iff scopeAxes is non-empty
-  axisExtract: acmeAxisExtract,     // required iff scopeAxes is non-empty
-  itemNumberCodec: {                // required — see §5.1
+  axisMatcher: acmeAxisMatcher, // required iff scopeAxes is non-empty
+  axisExtract: acmeAxisExtract, // required iff scopeAxes is non-empty
+  itemNumberCodec: {
+    // required — see §5.1
     parseItemNumber: (_scope, urlNumber) => (/^\d+$/.test(urlNumber) ? urlNumber : null),
     formatItemNumber: (id) => id,
   },
-  capabilities: {                   // required — drives UI capability gating
-    supportedReactions: [],         // empty → UI hides reactions strip
+  capabilities: {
+    // required — drives UI capability gating
+    supportedReactions: [], // empty → UI hides reactions strip
     ciStatus: false,
     pullRequestDiffs: false,
     linkedItems: false,
-    creatableKinds: ["story", "task", "bug"],   // first entry is the create-form default; non-empty
+    creatableKinds: ["story", "task", "bug"], // first entry is the create-form default; non-empty
   },
-  availableIntents: (state) => {    // trim intents the provider can't represent from `state`
+  availableIntents: (state) => {
+    // trim intents the provider can't represent from `state`
     if (state === "closed") return ["reopen"] as const;
     return ["start_work", "pause", "block", "needs_info", "close_done", "close_wontfix"] as const;
   },
-  oauth: {                          // null when the provider isn't OAuth-backed
+  oauth: {
+    // null when the provider isn't OAuth-backed
     defaultLabel: "ACME",
     defaultScopes: "read:items write:items",
     baseUrlPlaceholder: "https://acme.example.com",
     baseUrlHelpKey: "",
   },
-  profileUrl: null,                 // (identity) => string | null; null when no public profile URL exists
-  avatarFetcher: null,              // null keeps initials-only avatars in the UI
+  profileUrl: null, // (identity) => string | null; null when no public profile URL exists
+  avatarFetcher: null, // null keeps initials-only avatars in the UI
 } satisfies ProviderSpec;
 ```
 
@@ -351,13 +363,21 @@ import { acmeAuthProvider } from "@/providers/acme/auth";
 export function buildAuthProvider(row: OauthProviderConfig): Provider {
   const clientSecret = decryptSecret(row.clientSecret);
   switch (row.kind) {
-    case "github": return githubAuthProvider({ clientId: row.clientId, clientSecret, scopes: row.scopes });
+    case "github":
+      return githubAuthProvider({ clientId: row.clientId, clientSecret, scopes: row.scopes });
     case "azure_devops": {
       const tenant = readStringMeta(row.metadata, "tenant") ?? row.baseUrl;
-      return azureDevOpsProvider({ clientId: row.clientId, clientSecret, ...(tenant ? { tenant } : {}), ...(row.scopes ? { extraScope: row.scopes } : {}) });
+      return azureDevOpsProvider({
+        clientId: row.clientId,
+        clientSecret,
+        ...(tenant ? { tenant } : {}),
+        ...(row.scopes ? { extraScope: row.scopes } : {}),
+      });
     }
-    case "acme": return acmeAuthProvider({ clientId: row.clientId, clientSecret });
-    default: throw new UnknownOauthKindError(row.kind);
+    case "acme":
+      return acmeAuthProvider({ clientId: row.clientId, clientSecret });
+    default:
+      throw new UnknownOauthKindError(row.kind);
   }
 }
 ```
@@ -405,9 +425,9 @@ an entry-point system. Third-party providers should fork or vendor.
 
 The bare minimum for a new provider:
 
-| File | What it covers |
-| --- | --- |
-| `src/providers/<type-id>/state-map.test.ts` | `toCanonical` + `toNative` round-trip and edge cases. |
+| File                                                     | What it covers                                                                                                                              |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/providers/<type-id>/state-map.test.ts`              | `toCanonical` + `toNative` round-trip and edge cases.                                                                                       |
 | `src/providers/<type-id>/provider.test.ts` (recommended) | Vitest mocking the SDK, exercise `listChangesSince` / `getItem` / `transition`, assert canonical types come out with `providerKey` stamped. |
 
 Architectural guards that should keep passing without changes:

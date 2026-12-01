@@ -53,7 +53,7 @@ export function CommentComposer({
     >
       <Label
         htmlFor={fieldId}
-        className="font-mono text-[11px] text-muted-foreground uppercase tracking-wider"
+        className="text-muted-foreground font-mono text-[11px] tracking-wider uppercase"
       >
         Add comment
       </Label>

@@ -18,7 +18,7 @@ export function SegmentedGroup({ label, children }: { label: string; children: R
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex overflow-hidden rounded-md border border-border"
+      className="border-border inline-flex overflow-hidden rounded-md border"
     >
       {children}
     </div>
@@ -45,7 +45,7 @@ export function SegmentedButton({
       title={title}
       data-state={selected ? "on" : "off"}
       className={cn(
-        "not-first:border-border not-first:border-l px-2.5 py-1 font-mono text-[10px] lowercase tracking-wide transition-colors",
+        "not-first:border-border px-2.5 py-1 font-mono text-[10px] tracking-wide lowercase transition-colors not-first:border-l",
         selected
           ? "bg-primary text-primary-foreground"
           : "bg-card text-muted-foreground hover:bg-muted",

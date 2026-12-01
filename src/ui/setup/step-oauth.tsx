@@ -72,7 +72,7 @@ export function StepOauth({
             {oauth.registrationLabel}
           </a>
           . Set the redirect URL to:{" "}
-          <code className="rounded bg-muted px-1 py-0.5 font-mono">{callbackUrl}</code>
+          <code className="bg-muted rounded px-1 py-0.5 font-mono">{callbackUrl}</code>
         </>
       }
     >
@@ -141,7 +141,7 @@ export function StepOauth({
       ) : null}
 
       <details className="flex flex-col gap-3">
-        <summary className="cursor-pointer select-none font-medium text-muted-foreground text-xs hover:text-foreground">
+        <summary className="text-muted-foreground hover:text-foreground cursor-pointer text-xs font-medium select-none">
           Advanced
         </summary>
         <div className="mt-3 flex flex-col gap-3">

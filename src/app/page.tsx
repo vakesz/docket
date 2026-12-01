@@ -15,9 +15,9 @@ export default async function Home() {
 
   if (!session?.user) {
     return (
-      <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 bg-background p-8 text-center text-foreground">
+      <main className="bg-background text-foreground mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 p-8 text-center">
         <DocketLogo size={50} />
-        <h1 className="font-semibold text-3xl tracking-tight">docket</h1>
+        <h1 className="text-3xl font-semibold tracking-tight">docket</h1>
         <p className="text-muted-foreground text-sm">Sign in to manage projects.</p>
         <SignInButtons />
       </main>
@@ -81,8 +81,8 @@ export default async function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 bg-background p-8 text-center text-foreground">
-      <h1 className="font-semibold text-3xl tracking-tight">Welcome to docket</h1>
+    <main className="bg-background text-foreground mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center gap-6 p-8 text-center">
+      <h1 className="text-3xl font-semibold tracking-tight">Welcome to docket</h1>
       <p className="text-muted-foreground text-sm">
         Create your first project to get started — it'll become your landing page automatically.
       </p>
